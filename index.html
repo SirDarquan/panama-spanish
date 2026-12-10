@@ -2771,28 +2771,41 @@ function initApp(rootEl) {
       .trim();
   }
 
+  let speakTimer = null;
+
   function speakSpanish(text, rate = 1.0) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showToast("Audio not supported in this browser — use the phonetic guide!");
       return;
     }
     try {
+      clearTimeout(speakTimer);
       window.speechSynthesis.cancel();
       const spokenText = cleanTextForSpeech(text);
-      const utter = new SpeechSynthesisUtterance(spokenText);
-      utter.rate = rate;
-      utter.lang = "es-PA";
+      if (!spokenText) return;
 
-      const voices = window.speechSynthesis.getVoices();
-      const preferred =
-        voices.find((v) => /^es[-_]PA/i.test(v.lang)) ||
-        voices.find((v) => /^es[-_](419|MX|CO|US|CR)/i.test(v.lang)) ||
-        voices.find((v) => /^es/i.test(v.lang));
-      if (preferred) {
-        utter.voice = preferred;
-        utter.lang = preferred.lang;
-      }
-      window.speechSynthesis.speak(utter);
+      speakTimer = setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        utter.rate = rate;
+        utter.pitch = 1.0;
+        utter.lang = "es-PA";
+
+        const voices = window.speechSynthesis.getVoices();
+        const spanishVoices = voices.filter((v) => /^es/i.test(v.lang));
+        const pool =
+          rate < 0.9 && spanishVoices.some((v) => v.localService)
+            ? spanishVoices.filter((v) => v.localService)
+            : spanishVoices;
+        const preferred =
+          pool.find((v) => /^es[-_]PA/i.test(v.lang)) ||
+          pool.find((v) => /^es[-_](419|MX|CO|US|CR)/i.test(v.lang)) ||
+          pool[0];
+        if (preferred) {
+          utter.voice = preferred;
+          utter.lang = preferred.lang;
+        }
+        window.speechSynthesis.speak(utter);
+      }, 60);
     } catch {
       showToast("Couldn't play audio — use the phonetic guide below.");
     }
@@ -3018,7 +3031,7 @@ function initApp(rootEl) {
               !state.settings.reverseMode || isRevealed
                 ? `
                   <button id="btn-speak-normal" class="btn btn-secondary btn-sm" type="button">🔊 Listen</button>
-                  <button id="btn-speak-slow" class="btn btn-secondary btn-sm" type="button">🐢 Slow (0.7×)</button>
+                  <button id="btn-speak-slow" class="btn btn-secondary btn-sm" type="button">🐢 Slow (0.5×)</button>
                 `
                 : ""
             }
@@ -3068,9 +3081,12 @@ function initApp(rootEl) {
                 ${
                   selectedWord
                     ? `
-                      <div class="word-note-banner">
-                        <strong>${escapeHtml(selectedWord.es)}</strong> → ${escapeHtml(selectedWord.en)}
-                        <span style="color:var(--text-muted)"> (${escapeHtml(selectedWord.note)})</span>
+                      <div class="word-note-banner" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                        <div>
+                          <strong>${escapeHtml(selectedWord.es)}</strong> → ${escapeHtml(selectedWord.en)}
+                          <span style="color:var(--text-muted)"> (${escapeHtml(selectedWord.note)})</span>
+                        </div>
+                        <button id="btn-speak-word" class="btn btn-secondary btn-sm" type="button">🐢 Say Word</button>
                       </div>
                     `
                     : ""
@@ -3526,7 +3542,15 @@ function initApp(rootEl) {
 
     const speakSlow = document.getElementById("btn-speak-slow");
     if (speakSlow && studyQueue[0]) {
-      speakSlow.addEventListener("click", () => speakSpanish(studyQueue[0].spanish, 0.7));
+      speakSlow.addEventListener("click", () => speakSpanish(studyQueue[0].spanish, 0.5));
+    }
+
+    const speakWord = document.getElementById("btn-speak-word");
+    if (speakWord && studyQueue[0]) {
+      const piece = studyQueue[0].breakdown[selectedWordIdx] || studyQueue[0].breakdown[0];
+      if (piece) {
+        speakWord.addEventListener("click", () => speakSpanish(piece.es, 0.55));
+      }
     }
 
     rootEl.querySelectorAll("[data-word-idx]").forEach((pill) => {
@@ -3817,7 +3841,7 @@ function initApp(rootEl) {
     } else if (e.key === "a" || e.key === "A") {
       speakSpanish(card.spanish, 1.0);
     } else if (e.key === "s" || e.key === "S") {
-      speakSpanish(card.spanish, 0.7);
+      speakSpanish(card.spanish, 0.5);
     } else if (isRevealed) {
       if (e.key === "1") handleRate("again");
       else if (e.key === "2") handleRate("hard");
