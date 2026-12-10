@@ -1,0 +1,11 @@
+{
+  "name": "panama-spanish-coach",
+  "version": "1.0.0",
+  "description": "Xopa! — Interactive Panamanian Spanish vocabulary & phrase coach with spaced repetition and word-by-word breakdowns.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/app.test.mjs"
+  },
+  "license": "MIT"
+}

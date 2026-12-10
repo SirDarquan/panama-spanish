@@ -1,0 +1,3682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xopa! — Panama Spanish Coach</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='800' font-size='28'%3EX!%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive Panamanian Spanish vocabulary and phrase coach for English speakers living in Panama. Spaced-repetition flashcards, word-by-word breakdowns, audio pronunciation, and local Panama expressions." />
+  <style>
+/* Xopa! — Panama Spanish Coach
+ * Warm, legible, mobile-first Vanilla CSS with Light & Dark themes.
+ */
+
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --surface-subtle: #f3efe9;
+  --border: #e5dfd5;
+  --border-strong: #d3c9ba;
+  --text: #1c2429;
+  --text-muted: #5b6770;
+  --primary: #0f766e;
+  --primary-hover: #0d5f59;
+  --primary-soft: rgba(15, 118, 110, 0.11);
+  --primary-fg: #ffffff;
+  --accent: #c2512d;
+  --accent-soft: rgba(194, 81, 45, 0.11);
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --error: #b91c1c;
+  --error-soft: rgba(185, 28, 28, 0.11);
+  --shadow-sm: 0 1px 2px rgba(28, 36, 41, 0.05);
+  --shadow-md: 0 8px 24px rgba(28, 36, 41, 0.07);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #11161a;
+  --surface: #182026;
+  --surface-subtle: #1f2931;
+  --border: #2a3640;
+  --border-strong: #3a4a57;
+  --text: #f1f5f7;
+  --text-muted: #9aa8b3;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-soft: rgba(45, 212, 191, 0.14);
+  --primary-fg: #0b1f1d;
+  --accent: #fb923c;
+  --accent-soft: rgba(251, 146, 60, 0.14);
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --error: #f87171;
+  --error-soft: rgba(248, 113, 113, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Artifact host theme integration (activated when body has .artifact-mode) */
+body.artifact-mode {
+  --bg: var(--background);
+  --surface: var(--card);
+  --surface-subtle: var(--sidebar);
+  --border: var(--card-border);
+  --border-strong: var(--border);
+  --text: var(--foreground);
+  --text-muted: var(--muted-foreground);
+  --primary-fg: var(--primary-foreground);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-fg);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.artifact-mode .theme-toggle-btn {
+  display: none;
+}
+
+/* Stats Strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.goal-bar-track {
+  margin-top: 6px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.goal-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.nav-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-tab {
+  white-space: nowrap;
+  padding: 9px 15px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.nav-tab:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+}
+
+.nav-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Controls Row */
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.select-input,
+.text-input,
+.textarea-input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.select-input:focus,
+.text-input:focus,
+.textarea-input:focus {
+  border-color: var(--primary);
+}
+
+.text-input,
+.textarea-input {
+  width: 100%;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toggle-chip.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Flashcard Stage */
+.flashcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.18s ease;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.badge-panama {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.badge-level-1 {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-level-2 {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-level-3 {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.card-prompt {
+  text-align: center;
+  padding: 14px 4px 18px;
+}
+
+.card-main-text {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.card-phonetic {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  margin: 0 0 16px;
+}
+
+.audio-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 13px;
+}
+
+.reveal-area {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  animation: fadeSlide 0.2s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.answer-translation {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 650;
+  margin: 0 0 18px;
+  color: var(--primary);
+}
+
+/* Word-by-Word Breakdown */
+.section-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.breakdown-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.word-pill {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.word-pill:hover,
+.word-pill.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.word-es {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.word-en {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.word-note-banner {
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.panama-tip {
+  background: var(--accent-soft);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.panama-tip strong {
+  color: var(--accent);
+}
+
+/* Rating Buttons */
+.rating-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rate-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rate-btn strong {
+  font-size: 14px;
+}
+
+.rate-btn span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rate-btn[data-rate="again"]:hover {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.rate-btn[data-rate="hard"]:hover {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.rate-btn[data-rate="good"]:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.rate-btn[data-rate="easy"]:hover {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.shortcut-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Phrasebook */
+.module-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+}
+
+.module-pill {
+  white-space: nowrap;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.module-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+
+.phrase-list {
+  display: grid;
+  gap: 10px;
+}
+
+.phrase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.phrase-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.phrase-es {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.phrase-en {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.phrase-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.phrase-details {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Sentence Builder */
+.builder-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.builder-dropzone {
+  min-height: 62px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.word-tile {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  font-weight: 650;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.word-tile:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.word-tile.used {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.word-tile.placed {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+.feedback-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.feedback-correct {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.feedback-wrong {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+/* Forms & My Vocab */
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.panel-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.form-field {
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 720px) {
+  .stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flashcard {
+    padding: 20px 16px;
+  }
+
+  .shortcut-hint {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+(function() {
+/**
+ * Curated Panamanian Spanish Curriculum (Complete Beginner -> Local Fluency)
+ * 6 daily-life modules with word-by-word breakdowns, phonetic guides, and Panama tips.
+ */
+
+const MODULES = [
+  {
+    id: "survival",
+    title: "Survival Basics",
+    subtitle: "Start here: polite essentials & everyday lifelines",
+    badge: "Start Here",
+  },
+  {
+    id: "food",
+    title: "Food, Fondas & Súper",
+    subtitle: "Ordering like a local, groceries, and Panamanian dishes",
+    badge: "Daily Life",
+  },
+  {
+    id: "transport",
+    title: "Getting Around",
+    subtitle: "Taxis, Uber, Metro de Panamá, directions & tranques",
+    badge: "Mobility",
+  },
+  {
+    id: "panama",
+    title: "Small Talk & Panama Slang",
+    subtitle: "Sound natural and understand what Panamanians actually say",
+    badge: "Local Vibe",
+  },
+  {
+    id: "errands",
+    title: "Errands, Home & Health",
+    subtitle: "Pharmacy, doctor, utilities, banking & apartment life",
+    badge: "Practical",
+  },
+  {
+    id: "social",
+    title: "Friends & Networking",
+    subtitle: "Making connections, WhatsApp, work & weekend plans",
+    badge: "Community",
+  },
+];
+
+const CURRICULUM = [
+  // =========================================================================
+  // MODULE 1: SURVIVAL BASICS & GREETINGS (14 cards)
+  // =========================================================================
+  {
+    id: "surv-01",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Buenos días",
+    english: "Good morning",
+    phonetic: "BWEH-nohs DEE-ahs",
+    breakdown: [
+      { es: "Buenos", en: "good (plural)", note: "adjective" },
+      { es: "días", en: "days / morning", note: "noun (masculine plural)" },
+    ],
+    tip: "In Panama, greeting people when you enter an elevator, shop, or Uber is big on politeness. Say 'Buenos días' until noon!",
+  },
+  {
+    id: "surv-02",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Buenas tardes / Buenas noches",
+    english: "Good afternoon / Good evening",
+    phonetic: "BWEH-nahs TAR-dehs / BWEH-nahs NOH-chehs",
+    breakdown: [
+      { es: "Buenas", en: "good (feminine plural)", note: "adjective" },
+      { es: "tardes", en: "afternoons", note: "noun (noon to ~6pm)" },
+      { es: "noches", en: "nights / evenings", note: "noun (after dark)" },
+    ],
+    tip: "Many Panamanians simply say '¡Buenas!' anytime of day when walking into a store or greeting a neighbor.",
+  },
+  {
+    id: "surv-03",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Por favor y muchas gracias",
+    english: "Please and thank you very much",
+    phonetic: "pohr fah-BOHR ee MOO-chahs GRAH-syahs",
+    breakdown: [
+      { es: "Por favor", en: "please (lit. by favor)", note: "polite phrase" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "muchas", en: "many / much", note: "adjective (feminine)" },
+      { es: "gracias", en: "thanks", note: "noun" },
+    ],
+    tip: "Notice the 'c' before 'i' in 'gracias' sounds like an English 's' in Panama (never 'th').",
+  },
+  {
+    id: "surv-04",
+    module: "survival",
+    level: 1,
+    isPanamanian: true,
+    spanish: "A la orden",
+    english: "You're welcome / At your service",
+    phonetic: "ah lah OHR-dehn",
+    breakdown: [
+      { es: "A", en: "at / to", note: "preposition" },
+      { es: "la", en: "the", note: "feminine article" },
+      { es: "orden", en: "order / service", note: "noun" },
+    ],
+    tip: "You will hear '¡A la orden!' constantly in Panama—after you say 'gracias', or when a shopkeeper greets you ready to help.",
+  },
+  {
+    id: "surv-05",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Disculpe, con permiso",
+    english: "Excuse me (pardon / coming through)",
+    phonetic: "dees-KOOL-peh, kohn pehr-MEE-soh",
+    breakdown: [
+      { es: "Disculpe", en: "excuse me / pardon me (formal)", note: "verb (disculpar)" },
+      { es: "con", en: "with", note: "preposition" },
+      { es: "permiso", en: "permission", note: "noun" },
+    ],
+    tip: "Use 'Disculpe' to get someone's attention politely. Use 'Con permiso' when squeezing past someone in a grocery aisle or bus.",
+  },
+  {
+    id: "surv-06",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "No entiendo",
+    english: "I don't understand",
+    phonetic: "noh ehn-TYEHN-doh",
+    breakdown: [
+      { es: "No", en: "not / don't", note: "negation" },
+      { es: "entiendo", en: "I understand", note: "verb (entender, yo form)" },
+    ],
+    tip: "The '-o' ending on 'entiendo' already means 'I', so you don't need to say 'Yo' in front!",
+  },
+  {
+    id: "surv-07",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Puede hablar más despacio, por favor?",
+    english: "Can you speak more slowly, please?",
+    phonetic: "PWEH-deh ah-BLAHR mahs dehs-PAH-syoh, pohr fah-BOHR",
+    breakdown: [
+      { es: "Puede", en: "can you (formal)", note: "verb (poder)" },
+      { es: "hablar", en: "to speak", note: "infinitive verb (silent 'h')" },
+      { es: "más", en: "more", note: "adverb" },
+      { es: "despacio", en: "slowly", note: "adverb" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "Panamanians often speak fast and drop final 's' sounds. This single lifeline phrase will make locals happily slow down for you.",
+  },
+  {
+    id: "surv-08",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Estoy aprendiendo español",
+    english: "I am learning Spanish",
+    phonetic: "ehs-TOY ah-prehn-DYEHN-doh ehs-pah-NYOHL",
+    breakdown: [
+      { es: "Estoy", en: "I am (current state/action)", note: "verb (estar)" },
+      { es: "aprendiendo", en: "learning", note: "gerund (-iendo = -ing)" },
+      { es: "español", en: "Spanish", note: "noun" },
+    ],
+    tip: "People in Panama are generally very warm and encouraging when they hear you're making an effort to learn.",
+  },
+  {
+    id: "surv-09",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Cómo se dice esto en español?",
+    english: "How do you say this in Spanish?",
+    phonetic: "KOH-moh seh DEE-seh EHS-toh ehn ehs-pah-NYOHL",
+    breakdown: [
+      { es: "Cómo", en: "how", note: "question word" },
+      { es: "se dice", en: "is it said / do you say", note: "impersonal verb (decir)" },
+      { es: "esto", en: "this", note: "demonstrative pronoun" },
+      { es: "en", en: "in", note: "preposition" },
+      { es: "español", en: "Spanish", note: "noun" },
+    ],
+    tip: "Point at anything in a store or restaurant and ask this—it's the fastest way to grow your vocabulary in real life.",
+  },
+  {
+    id: "surv-10",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Qué significa esa palabra?",
+    english: "What does that word mean?",
+    phonetic: "keh seeg-nee-FEE-kah EH-sah pah-LAH-brah",
+    breakdown: [
+      { es: "Qué", en: "what", note: "question word" },
+      { es: "significa", en: "does it mean", note: "verb (significar)" },
+      { es: "esa", en: "that", note: "feminine demonstrative" },
+      { es: "palabra", en: "word", note: "noun (feminine)" },
+    ],
+    tip: "Use this whenever you hear a new Panamanian word—then save it in your 'My Vocab' tab!",
+  },
+  {
+    id: "surv-11",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Cuánto cuesta esto?",
+    english: "How much does this cost?",
+    phonetic: "KWAHN-toh KWEHS-tah EHS-toh",
+    breakdown: [
+      { es: "Cuánto", en: "how much", note: "question word" },
+      { es: "cuesta", en: "does it cost", note: "verb (costar)" },
+      { es: "esto", en: "this", note: "pronoun" },
+    ],
+    tip: "Good news: Panama uses the US Dollar (locally called 'Balboa' in coins, 1:1 with USD), so prices are easy to follow!",
+  },
+  {
+    id: "surv-12",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Dónde está el baño?",
+    english: "Where is the bathroom?",
+    phonetic: "DOHN-deh ehs-TAH ehl BAH-nyoh",
+    breakdown: [
+      { es: "Dónde", en: "where", note: "question word" },
+      { es: "está", en: "is (location)", note: "verb (estar)" },
+      { es: "el", en: "the (masculine)", note: "article" },
+      { es: "baño", en: "bathroom", note: "noun" },
+    ],
+    tip: "Remember: always use 'está' (from estar) for physical locations, never 'es'.",
+  },
+  {
+    id: "surv-13",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Habla inglés?",
+    english: "Do you speak English?",
+    phonetic: "AH-blah een-GLEHS",
+    breakdown: [
+      { es: "Habla", en: "do you speak (formal)", note: "verb (hablar, usted form)" },
+      { es: "inglés", en: "English", note: "noun" },
+    ],
+    tip: "The 'h' is always silent in Spanish! Pronounce 'Habla' as 'AH-blah'.",
+  },
+  {
+    id: "surv-14",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Necesito ayuda, por favor",
+    english: "I need help, please",
+    phonetic: "neh-seh-SEE-toh ah-YOO-dah, pohr fah-BOHR",
+    breakdown: [
+      { es: "Necesito", en: "I need", note: "verb (necesitar, yo form)" },
+      { es: "ayuda", en: "help", note: "noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "Super versatile: swap 'ayuda' for any noun ('Necesito agua', 'Necesito un taxi').",
+  },
+
+  // =========================================================================
+  // MODULE 2: FOOD, FONDAS & SUPERMERCADO (14 cards)
+  // =========================================================================
+  {
+    id: "food-01",
+    module: "food",
+    level: 1,
+    isPanamanian: true,
+    spanish: "¿Me regala un agua, por favor?",
+    english: "Could I please get a water?",
+    phonetic: "meh reh-GAH-lah oon AH-gwah, pohr fah-BOHR",
+    breakdown: [
+      { es: "Me", en: "to me", note: "indirect pronoun" },
+      { es: "regala", en: "you gift (formal)", note: "polite idiom for 'give/serve'" },
+      { es: "un", en: "a / one", note: "article" },
+      { es: "agua", en: "water", note: "noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "In Panama, '¿Me regala...?' is the friendliest, most natural way to order at a café, fonda, or store—you still pay, it just sounds polite!",
+  },
+  {
+    id: "food-02",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Quisiera ver el menú, por favor",
+    english: "I would like to see the menu, please",
+    phonetic: "kee-SYEH-rah behr ehl meh-NOO, pohr fah-BOHR",
+    breakdown: [
+      { es: "Quisiera", en: "I would like", note: "polite verb (querer)" },
+      { es: "ver", en: "to see", note: "infinitive verb" },
+      { es: "el", en: "the", note: "masculine article" },
+      { es: "menú", en: "menu", note: "noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "'Quisiera' is much more polite than 'Quiero' (I want). Use it whenever ordering food or coffee.",
+  },
+  {
+    id: "food-03",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "La cuenta, por favor",
+    english: "The check / bill, please",
+    phonetic: "lah KWEHN-tah, pohr fah-BOHR",
+    breakdown: [
+      { es: "La", en: "the", note: "feminine article" },
+      { es: "cuenta", en: "bill / check", note: "noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "In Panama restaurants, servers rarely drop the check until you ask—it's considered rude to rush you. Ask for 'la cuenta' when ready!",
+  },
+  {
+    id: "food-04",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Para llevar / Para comer aquí",
+    english: "To go / To eat here",
+    phonetic: "PAH-rah yeh-BAHR / PAH-rah koh-MEHR ah-KEE",
+    breakdown: [
+      { es: "Para", en: "for / to", note: "preposition" },
+      { es: "llevar", en: "to take / carry", note: "infinitive verb" },
+      { es: "comer", en: "to eat", note: "infinitive verb" },
+      { es: "aquí", en: "here", note: "adverb" },
+    ],
+    tip: "At a fonda (casual local diner) or coffee shop, you'll be asked '¿Para comer aquí o para llevar?' almost every time.",
+  },
+  {
+    id: "food-05",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Sin picante, por favor",
+    english: "Without spice / Not spicy, please",
+    phonetic: "seen pee-KAHN-teh, pohr fah-BOHR",
+    breakdown: [
+      { es: "Sin", en: "without", note: "preposition" },
+      { es: "picante", en: "spicy / hot", note: "adjective / noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "Swap 'picante' for 'cebolla' (onion), 'hielo' (ice), or 'azúcar' (sugar). 'Con' means 'with', 'Sin' means 'without'.",
+  },
+  {
+    id: "food-06",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Aceptan tarjeta o solo efectivo?",
+    english: "Do you accept card or cash only?",
+    phonetic: "ah-SEHP-tahn tar-HEH-tah oh SOH-loh eh-fehk-TEE-boh",
+    breakdown: [
+      { es: "Aceptan", en: "do you all accept", note: "verb (aceptar)" },
+      { es: "tarjeta", en: "card", note: "noun" },
+      { es: "o", en: "or", note: "conjunction" },
+      { es: "solo", en: "only", note: "adverb" },
+      { es: "efectivo", en: "cash", note: "noun" },
+    ],
+    tip: "In Panama, many small vendors also accept 'Yappy' (a popular Banco General mobile payment app), so you might hear '¿Tiene Yappy?'",
+  },
+  {
+    id: "food-07",
+    module: "food",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¿Qué tienen de almuerzo hoy?",
+    english: "What do you have for lunch today?",
+    phonetic: "keh TYEH-nehn deh ahl-MWEHR-soh oy",
+    breakdown: [
+      { es: "Qué", en: "what", note: "question word" },
+      { es: "tienen", en: "do you have (plural/place)", note: "verb (tener)" },
+      { es: "de", en: "for / of", note: "preposition" },
+      { es: "almuerzo", en: "lunch", note: "noun" },
+      { es: "hoy", en: "today", note: "adverb (silent 'h')" },
+    ],
+    tip: "Essential at a local Panamanian 'fonda', where the daily menu changes and isn't always written down—and a full plate costs $4–$6!",
+  },
+  {
+    id: "food-08",
+    module: "food",
+    level: 1,
+    isPanamanian: true,
+    spanish: "Quiero arroz con pollo y patacones",
+    english: "I'd like rice with chicken and fried plantains",
+    phonetic: "KYEH-roh ah-ROHS kohn POH-yoh ee pah-tah-KOH-nehs",
+    breakdown: [
+      { es: "Quiero", en: "I want", note: "verb (querer)" },
+      { es: "arroz", en: "rice", note: "noun" },
+      { es: "con", en: "with", note: "preposition" },
+      { es: "pollo", en: "chicken", note: "noun" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "patacones", en: "twice-fried green plantains", note: "Panamanian staple" },
+    ],
+    tip: "Patacones are Panama's beloved crispy smashed green plantains—served alongside almost every traditional meal.",
+  },
+  {
+    id: "food-09",
+    module: "food",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Un sancocho y un jugo natural",
+    english: "A sancocho soup and a fresh fruit juice",
+    phonetic: "oon sahn-KOH-choh ee oon HOO-goh nah-too-RAHL",
+    breakdown: [
+      { es: "Un", en: "a / one", note: "masculine article" },
+      { es: "sancocho", en: "Panamanian chicken & yam soup", note: "national dish" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "jugo", en: "juice", note: "noun" },
+      { es: "natural", en: "fresh / natural", note: "adjective" },
+    ],
+    tip: "Sancocho is Panama's national comfort soup (chicken, ñame yam, and culantro). Pair it with 'maracuyá' (passionfruit) or 'piña' (pineapple) juice.",
+  },
+  {
+    id: "food-10",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Dónde está el supermercado?",
+    english: "Where is the supermarket?",
+    phonetic: "DOHN-deh ehs-TAH ehl soo-pehr-mehr-KAH-doh",
+    breakdown: [
+      { es: "Dónde", en: "where", note: "question word" },
+      { es: "está", en: "is (location)", note: "verb (estar)" },
+      { es: "el", en: "the", note: "article" },
+      { es: "supermercado", en: "supermarket", note: "noun (often shortened to 'el súper')" },
+    ],
+    tip: "Major chains in Panama include Riba Smith, Super 99, El Rey, and PriceSmart. Locals usually call it 'el súper'.",
+  },
+  {
+    id: "food-11",
+    module: "food",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿En qué pasillo está el café?",
+    english: "What aisle is the coffee in?",
+    phonetic: "ehn keh pah-SEE-yoh ehs-TAH ehl kah-FEH",
+    breakdown: [
+      { es: "En", en: "in", note: "preposition" },
+      { es: "qué", en: "which / what", note: "question word" },
+      { es: "pasillo", en: "aisle", note: "noun" },
+      { es: "está", en: "is", note: "verb (estar)" },
+      { es: "el café", en: "the coffee", note: "noun" },
+    ],
+    tip: "Panama grows world-famous coffee in Boquete (like Geisha and Café Durán). Swap 'el café' for 'el pan' (bread) or 'la leche' (milk).",
+  },
+  {
+    id: "food-12",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Una bolsa, por favor",
+    english: "A bag, please",
+    phonetic: "OO-nah BOHL-sah, pohr fah-BOHR",
+    breakdown: [
+      { es: "Una", en: "a / one (feminine)", note: "article" },
+      { es: "bolsa", en: "bag", note: "noun" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "Panama banned single-use plastic bags in supermarkets! Cashiers will ask '¿Necesita bolsa?' (usually a small charge for reusable bags).",
+  },
+  {
+    id: "food-13",
+    module: "food",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Soy alérgico a los mariscos",
+    english: "I'm allergic to shellfish / seafood",
+    phonetic: "soy ah-LEHR-hee-koh ah lohs mah-REES-kohs",
+    breakdown: [
+      { es: "Soy", en: "I am (permanent trait)", note: "verb (ser)" },
+      { es: "alérgico", en: "allergic (m. / alérgica f.)", note: "adjective" },
+      { es: "a", en: "to", note: "preposition" },
+      { es: "los", en: "the (plural)", note: "article" },
+      { es: "mariscos", en: "seafood / shellfish", note: "noun" },
+    ],
+    tip: "If you're female, say 'alérgica'. Swap 'los mariscos' for 'el maní' (peanuts) or 'el gluten' (gluten).",
+  },
+  {
+    id: "food-14",
+    module: "food",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¡Está muy rico!",
+    english: "It's delicious!",
+    phonetic: "ehs-TAH mwee REE-koh",
+    breakdown: [
+      { es: "Está", en: "it is (tastes right now)", note: "verb (estar)" },
+      { es: "muy", en: "very", note: "adverb" },
+      { es: "rico", en: "delicious / tasty", note: "adjective (also means 'rich')" },
+    ],
+    tip: "Say '¡Está muy rico!' to a fonda cook or friend—it's the warmest compliment for food in Latin America.",
+  },
+
+  // =========================================================================
+  // MODULE 3: GETTING AROUND PANAMA (13 cards)
+  // =========================================================================
+  {
+    id: "trans-01",
+    module: "transport",
+    level: 1,
+    isPanamanian: true,
+    spanish: "¿Cuánto cobra hasta Casco Viejo?",
+    english: "How much do you charge to Casco Viejo?",
+    phonetic: "KWAHN-toh KOH-brah AHS-tah KAHS-koh BYEH-hoh",
+    breakdown: [
+      { es: "Cuánto", en: "how much", note: "question word" },
+      { es: "cobra", en: "do you charge (formal)", note: "verb (cobrar)" },
+      { es: "hasta", en: "until / up to", note: "preposition (silent 'h')" },
+      { es: "Casco Viejo", en: "Casco Viejo (Old Town)", note: "place name" },
+    ],
+    tip: "Yellow taxis in Panama don't use meters—they use zone pricing. ALWAYS agree on the price before getting in! (Or use Uber for upfront pricing.)",
+  },
+  {
+    id: "trans-02",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Voy para el aeropuerto",
+    english: "I'm going to the airport",
+    phonetic: "boy PAH-rah ehl ah-eh-roh-PWEHR-toh",
+    breakdown: [
+      { es: "Voy", en: "I go / I'm going", note: "verb (ir, yo form)" },
+      { es: "para", en: "toward / to", note: "preposition" },
+      { es: "el", en: "the", note: "article" },
+      { es: "aeropuerto", en: "airport", note: "noun" },
+    ],
+    tip: "In Panama, people love using 'Voy para...' (often shortened in fast speech to 'Voy pa'...') for heading anywhere.",
+  },
+  {
+    id: "trans-03",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Aquí mismo, por favor",
+    english: "Right here, please",
+    phonetic: "ah-KEE MEES-moh, pohr fah-BOHR",
+    breakdown: [
+      { es: "Aquí", en: "here", note: "adverb" },
+      { es: "mismo", en: "same / right (emphasis)", note: "adjective" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "Perfect for telling a taxi or Uber driver exactly where to pull over and drop you off.",
+  },
+  {
+    id: "trans-04",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Doble a la derecha / izquierda",
+    english: "Turn right / left",
+    phonetic: "DOH-bleh ah lah deh-REH-chah / ees-KYEHR-dah",
+    breakdown: [
+      { es: "Doble", en: "turn (formal command)", note: "verb (doblar)" },
+      { es: "a la", en: "to the", note: "preposition + article" },
+      { es: "derecha", en: "right", note: "noun" },
+      { es: "izquierda", en: "left", note: "noun" },
+    ],
+    tip: "Memory trick: 'derecha' (right) sounds like 'direct'; 'izquierda' is the other one (left).",
+  },
+  {
+    id: "trans-05",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Siga todo recto",
+    english: "Keep going straight ahead",
+    phonetic: "SEE-gah TOH-doh REHK-toh",
+    breakdown: [
+      { es: "Siga", en: "continue / follow (formal)", note: "verb (seguir)" },
+      { es: "todo", en: "all / completely", note: "adverb" },
+      { es: "recto", en: "straight", note: "adverb" },
+    ],
+    tip: "In Panama you'll also hear 'Siga directo' or 'Todo derecho'—both mean straight ahead!",
+  },
+  {
+    id: "trans-06",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Dónde queda la estación del Metro?",
+    english: "Where is the Metro station located?",
+    phonetic: "DOHN-deh KEH-dah lah ehs-tah-SYOHN dehl MEH-troh",
+    breakdown: [
+      { es: "Dónde", en: "where", note: "question word" },
+      { es: "queda", en: "is located / sits", note: "verb (quedar)" },
+      { es: "la estación", en: "the station", note: "noun" },
+      { es: "del", en: "of the (de + el)", note: "contraction" },
+      { es: "Metro", en: "Metro subway", note: "noun" },
+    ],
+    tip: "In Panama, '¿Dónde queda...?' is the most natural way to ask where a building, store, or station is located.",
+  },
+  {
+    id: "trans-07",
+    module: "transport",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Hay mucho tranque hoy",
+    english: "There's a lot of traffic today",
+    phonetic: "eye MOO-choh TRAHN-keh oy",
+    breakdown: [
+      { es: "Hay", en: "there is / there are", note: "verb (haber, silent 'h')" },
+      { es: "mucho", en: "a lot of / much", note: "adjective" },
+      { es: "tranque", en: "traffic jam", note: "Panamanian word!" },
+      { es: "hoy", en: "today", note: "adverb" },
+    ],
+    tip: "'Tranque' is THE Panamanian word for traffic jam. Say this to any Uber driver during rush hour and you'll instantly bond.",
+  },
+  {
+    id: "trans-08",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Está cerca o lejos?",
+    english: "Is it close or far?",
+    phonetic: "ehs-TAH SEHR-kah oh LEH-hohs",
+    breakdown: [
+      { es: "Está", en: "is it (location)", note: "verb (estar)" },
+      { es: "cerca", en: "close / near", note: "adverb" },
+      { es: "o", en: "or", note: "conjunction" },
+      { es: "lejos", en: "far", note: "adverb" },
+    ],
+    tip: "Super useful when deciding whether to walk in the Panama heat or call an Uber.",
+  },
+  {
+    id: "trans-09",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿Cuánto tiempo toma llegar?",
+    english: "How long does it take to get there?",
+    phonetic: "KWAHN-toh TYEHM-poh TOH-mah yeh-GAHR",
+    breakdown: [
+      { es: "Cuánto", en: "how much", note: "question word" },
+      { es: "tiempo", en: "time", note: "noun" },
+      { es: "toma", en: "does it take", note: "verb (tomar)" },
+      { es: "llegar", en: "to arrive", note: "infinitive verb" },
+    ],
+    tip: "'LL' in 'llegar' sounds like an English 'y' ('yeh-GAHR').",
+  },
+  {
+    id: "trans-10",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿Puede esperar un momento?",
+    english: "Can you wait a moment?",
+    phonetic: "PWEH-deh ehs-peh-RAHR oon moh-MEHN-toh",
+    breakdown: [
+      { es: "Puede", en: "can you (formal)", note: "verb (poder)" },
+      { es: "esperar", en: "to wait", note: "infinitive verb" },
+      { es: "un", en: "a / one", note: "article" },
+      { es: "momento", en: "moment", note: "noun" },
+    ],
+    tip: "Great when you're walking down from your apartment building to meet an Uber or delivery driver.",
+  },
+  {
+    id: "trans-11",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Necesito recargar mi tarjeta del Metro",
+    english: "I need to top up my Metro card",
+    phonetic: "neh-seh-SEE-toh reh-kar-GAHR mee tar-HEH-tah dehl MEH-troh",
+    breakdown: [
+      { es: "Necesito", en: "I need", note: "verb (necesitar)" },
+      { es: "recargar", en: "to reload / top up", note: "infinitive verb" },
+      { es: "mi", en: "my", note: "possessive" },
+      { es: "tarjeta", en: "card", note: "noun" },
+      { es: "del Metro", en: "of the Metro", note: "prepositional phrase" },
+    ],
+    tip: "You also use 'recargar' to add prepaid data/minutes to your Panama cell phone ('recargar mi celular').",
+  },
+  {
+    id: "trans-12",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Estoy perdido, ¿me puede orientar?",
+    english: "I'm lost, can you point me in the right direction?",
+    phonetic: "ehs-TOY pehr-DEE-doh, meh PWEH-deh oh-ryehn-TAHR",
+    breakdown: [
+      { es: "Estoy", en: "I am", note: "verb (estar)" },
+      { es: "perdido", en: "lost (m. / perdida f.)", note: "adjective" },
+      { es: "me puede", en: "can you ... me", note: "pronoun + verb" },
+      { es: "orientar", en: "to orient / guide", note: "infinitive verb" },
+    ],
+    tip: "Panama City streets often go by landmarks rather than exact street numbers, so locals give directions using 'frente a...' (across from) or 'al lado de...' (next to).",
+  },
+  {
+    id: "trans-13",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Al lado de / Frente a la esquina",
+    english: "Next to / Across from the corner",
+    phonetic: "ahl LAH-doh deh / FREHN-teh ah lah ehs-KEE-nah",
+    breakdown: [
+      { es: "Al lado de", en: "next to (lit. at the side of)", note: "location phrase" },
+      { es: "Frente a", en: "in front of / across from", note: "location phrase" },
+      { es: "la esquina", en: "the street corner", note: "noun" },
+    ],
+    tip: "Learn these two landmark phrases—they're how almost all directions are given in Panama!",
+  },
+
+  // =========================================================================
+  // MODULE 4: EVERYDAY SMALL TALK & PANAMANIAN EXPRESSIONS (14 cards)
+  // =========================================================================
+  {
+    id: "pan-01",
+    module: "panama",
+    level: 1,
+    isPanamanian: true,
+    spanish: "¿Qué xopa?",
+    english: "What's up? / What's going on?",
+    phonetic: "keh soh-PAH",
+    breakdown: [
+      { es: "Qué", en: "what", note: "question word" },
+      { es: "xopa", en: "inverted syllables of 'pasó' (happened)", note: "iconic Panama slang!" },
+    ],
+    tip: "The #1 most famous Panamanian greeting! It comes from flipping '¿Qué pasó?' -> 'xopa' (pronounced 'soh-PAH'). Use it casually with peers and friends.",
+  },
+  {
+    id: "pan-02",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Todo bien, ¿y tú?",
+    english: "All good, and you?",
+    phonetic: "TOH-doh byehn, ee too",
+    breakdown: [
+      { es: "Todo", en: "everything / all", note: "pronoun" },
+      { es: "bien", en: "well / good", note: "adverb" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "tú", en: "you (informal)", note: "pronoun" },
+    ],
+    tip: "The easiest, most natural reply to '¿Qué xopa?' or '¿Cómo estás?'. With elders or formally, say '¿y usted?'",
+  },
+  {
+    id: "pan-03",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Dale / Listo",
+    english: "Sounds good / Got it / Bet",
+    phonetic: "DAH-leh / LEES-toh",
+    breakdown: [
+      { es: "Dale", en: "go for it / sounds good (lit. give it)", note: "everyday filler" },
+      { es: "Listo", en: "ready / done / got it", note: "adjective" },
+    ],
+    tip: "You'll hear '¡Dale!' and '¡Listo!' 50 times a day in Panama—confirming a plan, ending a chat, or agreeing with an Uber driver.",
+  },
+  {
+    id: "pan-04",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Tranqui, no pasa nada",
+    english: "No worries / Relax, it's all good",
+    phonetic: "TRAHN-kee, noh PAH-sah NAH-dah",
+    breakdown: [
+      { es: "Tranqui", en: "chill / relaxed (short for tranquilo)", note: "casual slang" },
+      { es: "no", en: "not", note: "negation" },
+      { es: "pasa", en: "happens", note: "verb (pasar)" },
+      { es: "nada", en: "nothing", note: "pronoun" },
+    ],
+    tip: "Use this when someone apologizes to you or bumps into you. Friendly and super natural.",
+  },
+  {
+    id: "pan-05",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¡Qué pritty!",
+    english: "How cool! / That's awesome!",
+    phonetic: "keh PREE-tee",
+    breakdown: [
+      { es: "Qué", en: "how / what a", note: "exclamation" },
+      { es: "pritty", en: "cool / awesome (from English 'pretty')", note: "Panamanian slang" },
+    ],
+    tip: "Because of Panama's Canal history, English loanwords like 'pritty' (cool) and 'fren' (friend) are woven right into local Spanish!",
+  },
+  {
+    id: "pan-06",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Oye, fren",
+    english: "Hey, friend / buddy",
+    phonetic: "OH-yeh, frehn",
+    breakdown: [
+      { es: "Oye", en: "hey / listen", note: "verb (oír)" },
+      { es: "fren", en: "friend / dude (from English 'friend')", note: "Panamanian slang" },
+    ],
+    tip: "Used casually between friends and peers. Another common Panama word for a young guy/girl is 'pela'o' / 'pela'a'.",
+  },
+  {
+    id: "pan-07",
+    module: "panama",
+    level: 3,
+    isPanamanian: true,
+    spanish: "¿Qué es esa vaina?",
+    english: "What is that thing / stuff?",
+    phonetic: "keh ehs EH-sah BYE-nah",
+    breakdown: [
+      { es: "Qué", en: "what", note: "question word" },
+      { es: "es", en: "is", note: "verb (ser)" },
+      { es: "esa", en: "that", note: "demonstrative" },
+      { es: "vaina", en: "thing / stuff / situation", note: "Caribbean/Panama catch-all noun" },
+    ],
+    tip: "'Vaina' can mean almost any object or situation when you forget the word! Keep it casual (with friends, not formal business meetings).",
+  },
+  {
+    id: "pan-08",
+    module: "panama",
+    level: 3,
+    isPanamanian: true,
+    spanish: "¡Ayala vida!",
+    english: "Oh my goodness! / Whoa!",
+    phonetic: "ah-YAH-lah BEE-dah",
+    breakdown: [
+      { es: "Ayala", en: "oh my / wow (exclamation)", note: "Panamanian expression" },
+      { es: "vida", en: "life", note: "noun" },
+    ],
+    tip: "A classic Panamanian reaction of surprise, awe, or mild disbelief—like saying 'Oh man!' or 'No way!'",
+  },
+  {
+    id: "pan-09",
+    module: "panama",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Soy de Estados Unidos",
+    english: "I'm from the United States",
+    phonetic: "soy deh ehs-TAH-dohs oo-NEE-dohs",
+    breakdown: [
+      { es: "Soy", en: "I am (origin)", note: "verb (ser)" },
+      { es: "de", en: "from", note: "preposition" },
+      { es: "Estados", en: "States", note: "noun" },
+      { es: "Unidos", en: "United", note: "adjective" },
+    ],
+    tip: "You'll be asked '¿De dónde eres?' all the time! Note that in Spanish, 'Estados Unidos' is literally 'States United'.",
+  },
+  {
+    id: "pan-10",
+    module: "panama",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Ahora vivo aquí en Panamá",
+    english: "Now I live here in Panama",
+    phonetic: "ah-OH-rah BEE-boh ah-KEE ehn pah-nah-MAH",
+    breakdown: [
+      { es: "Ahora", en: "now", note: "adverb (silent 'h')" },
+      { es: "vivo", en: "I live", note: "verb (vivir, yo form)" },
+      { es: "aquí", en: "here", note: "adverb" },
+      { es: "en", en: "in", note: "preposition" },
+      { es: "Panamá", en: "Panama", note: "proper noun" },
+    ],
+    tip: "Notice the accent on the last 'á' in Panamá—stress goes on the final syllable: pah-nah-MAH.",
+  },
+  {
+    id: "pan-11",
+    module: "panama",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¡Hace mucho calor y humedad!",
+    english: "It's really hot and humid!",
+    phonetic: "AH-seh MOO-choh kah-LOHR ee oo-meh-DAHD",
+    breakdown: [
+      { es: "Hace", en: "it makes / it is (weather)", note: "verb (hacer, silent 'h')" },
+      { es: "mucho", en: "a lot of / very", note: "adjective" },
+      { es: "calor", en: "heat", note: "noun" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "humedad", en: "humidity", note: "noun (silent 'h')" },
+    ],
+    tip: "In Spanish, weather uses 'hace' (it makes heat) rather than 'is'. Instant small-talk icebreaker in Panama!",
+  },
+  {
+    id: "pan-12",
+    module: "panama",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Parece que va a llover",
+    english: "It looks like it's going to rain",
+    phonetic: "pah-REH-seh keh bah ah yoh-BEHR",
+    breakdown: [
+      { es: "Parece", en: "it seems / looks like", note: "verb (parecer)" },
+      { es: "que", en: "that", note: "conjunction" },
+      { es: "va a", en: "it's going to", note: "future helper (ir + a)" },
+      { es: "llover", en: "to rain", note: "infinitive verb" },
+    ],
+    tip: "During Panama's rainy season (May–November), sudden afternoon downpours are called 'aguaceros'.",
+  },
+  {
+    id: "pan-13",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¡Qué chévere!",
+    english: "How awesome! / That's great!",
+    phonetic: "keh CHEH-beh-reh",
+    breakdown: [
+      { es: "Qué", en: "how / what", note: "exclamation" },
+      { es: "chévere", en: "cool / great / awesome", note: "Caribbean/Panama adjective" },
+    ],
+    tip: "Polite, upbeat, and works with everyone—from new friends to coworkers and neighbors.",
+  },
+  {
+    id: "pan-14",
+    module: "panama",
+    level: 3,
+    isPanamanian: true,
+    spanish: "Estoy limpiando / Estoy limpio",
+    english: "I'm cleaning / I'm broke (slang!)",
+    phonetic: "ehs-TOY leem-PYAHN-doh / ehs-TOY LEEM-pyoh",
+    breakdown: [
+      { es: "Estoy", en: "I am", note: "verb (estar)" },
+      { es: "limpiando", en: "cleaning", note: "gerund (limpiar)" },
+      { es: "limpio", en: "clean — OR 'broke/out of cash' in Panama!", note: "slang double meaning" },
+    ],
+    tip: "Fun Panama tip: if a local friend says 'Estoy limpio' before payday, they don't mean they just showered—they mean their wallet is empty!",
+  },
+
+  // =========================================================================
+  // MODULE 5: ERRANDS, HOME & HEALTH (12 cards)
+  // =========================================================================
+  {
+    id: "err-01",
+    module: "errands",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Dónde hay una farmacia cerca?",
+    english: "Where is there a pharmacy nearby?",
+    phonetic: "DOHN-deh eye OO-nah far-MAH-syah SEHR-kah",
+    breakdown: [
+      { es: "Dónde", en: "where", note: "question word" },
+      { es: "hay", en: "is there", note: "verb (haber)" },
+      { es: "una", en: "a", note: "feminine article" },
+      { es: "farmacia", en: "pharmacy", note: "noun" },
+      { es: "cerca", en: "nearby / close", note: "adverb" },
+    ],
+    tip: "Farmacias Arrocha and Metro Plus are everywhere in Panama, and pharmacists can often help directly with over-the-counter meds.",
+  },
+  {
+    id: "err-02",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Necesito algo para el dolor de cabeza",
+    english: "I need something for a headache",
+    phonetic: "neh-seh-SEE-toh AHL-goh PAH-rah ehl doh-LOHR deh kah-BEH-sah",
+    breakdown: [
+      { es: "Necesito", en: "I need", note: "verb (necesitar)" },
+      { es: "algo", en: "something", note: "pronoun" },
+      { es: "para", en: "for", note: "preposition" },
+      { es: "el dolor", en: "the pain / ache", note: "noun" },
+      { es: "de cabeza", en: "of head (headache)", note: "prepositional phrase" },
+    ],
+    tip: "Swap 'cabeza' for 'estómago' (stomach), 'garganta' (throat), or 'espalda' (back)!",
+  },
+  {
+    id: "err-03",
+    module: "errands",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Me siento mal, necesito un médico",
+    english: "I feel sick, I need a doctor",
+    phonetic: "meh SYEHN-toh mahl, neh-seh-SEE-toh oon MEH-dee-koh",
+    breakdown: [
+      { es: "Me siento", en: "I feel (myself)", note: "reflexive verb (sentirse)" },
+      { es: "mal", en: "bad / unwell", note: "adverb" },
+      { es: "necesito", en: "I need", note: "verb" },
+      { es: "un médico", en: "a doctor", note: "noun (or 'un doctor')" },
+    ],
+    tip: "For emergencies in Panama, dial 911. Many private hospitals in Panama City (like Punta Pacífica) also have bilingual staff.",
+  },
+  {
+    id: "err-04",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "El aire acondicionado no funciona",
+    english: "The air conditioning isn't working",
+    phonetic: "ehl EYE-reh ah-kohn-dee-syoh-NAH-doh noh foon-SYOH-nah",
+    breakdown: [
+      { es: "El aire", en: "the air", note: "noun" },
+      { es: "acondicionado", en: "conditioned", note: "adjective" },
+      { es: "no", en: "not", note: "negation" },
+      { es: "funciona", en: "it works / functions", note: "verb (funcionar)" },
+    ],
+    tip: "In Panama's climate, this is one of the most useful apartment phrases! Locals often shorten it to just 'el aire'.",
+  },
+  {
+    id: "err-05",
+    module: "errands",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Se fue la luz / Se fue el agua",
+    english: "The power went out / The water went out",
+    phonetic: "seh fweh lah loos / seh fweh ehl AH-gwah",
+    breakdown: [
+      { es: "Se fue", en: "it went away / went out", note: "verb (irse, past tense)" },
+      { es: "la luz", en: "the light / electricity", note: "noun" },
+      { es: "el agua", en: "the water", note: "noun" },
+    ],
+    tip: "Literally 'the light left'! That's the exact way Spanish speakers say there's a power outage or water shutoff.",
+  },
+  {
+    id: "err-06",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Necesito pagar la factura de luz",
+    english: "I need to pay the electricity bill",
+    phonetic: "neh-seh-SEE-toh pah-GAHR lah fahk-TOO-rah deh loos",
+    breakdown: [
+      { es: "Necesito", en: "I need", note: "verb" },
+      { es: "pagar", en: "to pay", note: "infinitive verb" },
+      { es: "la factura", en: "the bill / invoice", note: "noun" },
+      { es: "de luz", en: "of electricity", note: "prepositional phrase" },
+    ],
+    tip: "In Panama, you can pay utility bills (Naturgy, ENSA, IDAAN, internet) right at supermarket customer service desks or via online banking.",
+  },
+  {
+    id: "err-07",
+    module: "errands",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Tiene cambio de veinte?",
+    english: "Do you have change for a twenty?",
+    phonetic: "TYEH-neh KAHM-byoh deh BAYN-teh",
+    breakdown: [
+      { es: "Tiene", en: "do you have (formal)", note: "verb (tener)" },
+      { es: "cambio", en: "change (smaller bills)", note: "noun" },
+      { es: "de", en: "of / for", note: "preposition" },
+      { es: "veinte", en: "twenty", note: "number" },
+    ],
+    tip: "Small shops and taxis rarely have change for $20 or $50 bills in Panama—always try to carry $1s and $5s ('sencillo' = small change).",
+  },
+  {
+    id: "err-08",
+    module: "errands",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Aquí está mi pasaporte / cédula",
+    english: "Here is my passport / ID card",
+    phonetic: "ah-KEE ehs-TAH mee pah-sah-POHR-teh / SEH-doo-lah",
+    breakdown: [
+      { es: "Aquí está", en: "here is", note: "adverb + verb" },
+      { es: "mi", en: "my", note: "possessive" },
+      { es: "pasaporte", en: "passport", note: "noun" },
+      { es: "cédula", en: "national/resident ID card", note: "official Panama ID" },
+    ],
+    tip: "Banks, building security, and phone stores will ask for your 'cédula' or 'pasaporte'—and keep a photo of your passport entry stamp handy.",
+  },
+  {
+    id: "err-09",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿Cuál es la clave del wifi?",
+    english: "What is the Wi-Fi password?",
+    phonetic: "kwahl ehs lah KLAH-beh dehl WEE-fee",
+    breakdown: [
+      { es: "Cuál", en: "which / what", note: "question word" },
+      { es: "es", en: "is", note: "verb (ser)" },
+      { es: "la clave", en: "the password / code", note: "noun (also 'contraseña')" },
+      { es: "del wifi", en: "of the Wi-Fi", note: "pronounced WEE-fee in Spanish" },
+    ],
+    tip: "In Panama, 'clave' is used much more commonly than 'contraseña' for passwords and PIN codes.",
+  },
+  {
+    id: "err-10",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Tengo una entrega en recepción",
+    english: "I have a delivery at the front desk",
+    phonetic: "TEHN-goh OO-nah ehn-TREH-gah ehn reh-sehp-SYOHN",
+    breakdown: [
+      { es: "Tengo", en: "I have", note: "verb (tener, yo form)" },
+      { es: "una entrega", en: "a delivery", note: "noun" },
+      { es: "en", en: "at / in", note: "preposition" },
+      { es: "recepción", en: "reception / lobby desk", note: "noun" },
+    ],
+    tip: "Essential for apartment buildings (PHs — 'Propiedad Horizontal') when ordering from PedidosYa or Uber Eats!",
+  },
+  {
+    id: "err-11",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿A qué hora abren y cierran?",
+    english: "What time do you open and close?",
+    phonetic: "ah keh OH-rah AH-brehn ee SYEH-rahn",
+    breakdown: [
+      { es: "A qué hora", en: "at what time", note: "time question phrase" },
+      { es: "abren", en: "do you/they open", note: "verb (abrir)" },
+      { es: "y", en: "and", note: "conjunction" },
+      { es: "cierran", en: "do you/they close", note: "verb (cerrar)" },
+    ],
+    tip: "Silent 'h' in 'hora'! Pronounced 'OH-rah'.",
+  },
+  {
+    id: "err-12",
+    module: "errands",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Quiero sacar dinero del cajero",
+    english: "I want to withdraw money from the ATM",
+    phonetic: "KYEH-roh sah-KAHR dee-NEH-roh dehl kah-HEH-roh",
+    breakdown: [
+      { es: "Quiero", en: "I want", note: "verb (querer)" },
+      { es: "sacar", en: "to take out / withdraw", note: "infinitive verb" },
+      { es: "dinero", en: "money", note: "noun" },
+      { es: "del cajero", en: "from the ATM", note: "contraction + noun" },
+    ],
+    tip: "ATMs in Panama are called 'cajero' or 'cajero automático' (and 'Clave' is the local debit network).",
+  },
+
+  // =========================================================================
+  // MODULE 6: SOCIAL LIFE, MAKING FRIENDS & NETWORKING (12 cards)
+  // =========================================================================
+  {
+    id: "soc-01",
+    module: "social",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Mucho gusto, me llamo...",
+    english: "Nice to meet you, my name is...",
+    phonetic: "MOO-choh GOOS-toh, meh YAH-moh",
+    breakdown: [
+      { es: "Mucho", en: "much", note: "adjective" },
+      { es: "gusto", en: "pleasure", note: "noun" },
+      { es: "me llamo", en: "I call myself (my name is)", note: "reflexive verb (llamarse)" },
+    ],
+    tip: "Follow up immediately with '¿Y tú, cómo te llamas?' (And you, what's your name?).",
+  },
+  {
+    id: "soc-02",
+    module: "social",
+    level: 1,
+    isPanamanian: false,
+    spanish: "¿Cómo te llamas?",
+    english: "What's your name?",
+    phonetic: "KOH-moh teh YAH-mahs",
+    breakdown: [
+      { es: "Cómo", en: "how", note: "question word" },
+      { es: "te llamas", en: "do you call yourself", note: "verb (llamarse, tú form)" },
+    ],
+    tip: "Literally 'How do you call yourself?' That's why it uses 'cómo' (how) instead of 'qué' (what)!",
+  },
+  {
+    id: "soc-03",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿A qué te dedicas?",
+    english: "What do you do for a living?",
+    phonetic: "ah keh teh deh-DEE-kahs",
+    breakdown: [
+      { es: "A qué", en: "to what", note: "preposition + question word" },
+      { es: "te dedicas", en: "do you dedicate yourself", note: "verb (dedicarse)" },
+    ],
+    tip: "More natural and warm than asking '¿Cuál es tu trabajo?' (What is your job?).",
+  },
+  {
+    id: "soc-04",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Trabajo de forma remota",
+    english: "I work remotely",
+    phonetic: "trah-BAH-hoh deh FOHR-mah reh-MOH-tah",
+    breakdown: [
+      { es: "Trabajo", en: "I work", note: "verb (trabajar, yo form)" },
+      { es: "de forma", en: "in a ... way", note: "adverbial phrase" },
+      { es: "remota", en: "remote", note: "adjective" },
+    ],
+    tip: "You can also say 'Trabajo en tecnología / finanzas / diseño' (I work in tech / finance / design).",
+  },
+  {
+    id: "soc-05",
+    module: "social",
+    level: 1,
+    isPanamanian: true,
+    spanish: "¿Tienes WhatsApp?",
+    english: "Do you have WhatsApp?",
+    phonetic: "TYEH-nehs waht-SAHP",
+    breakdown: [
+      { es: "Tienes", en: "do you have (informal)", note: "verb (tener, tú form)" },
+      { es: "WhatsApp", en: "WhatsApp", note: "essential Panama messaging app" },
+    ],
+    tip: "Everything in Panama runs on WhatsApp—friends, landlords, doctors, restaurants, and businesses all communicate there instead of SMS.",
+  },
+  {
+    id: "soc-06",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Vamos a tomar un café",
+    english: "Let's go grab a coffee",
+    phonetic: "BAH-mohs ah toh-MAHR oon kah-FEH",
+    breakdown: [
+      { es: "Vamos a", en: "let's / we are going to", note: "verb (ir + a)" },
+      { es: "tomar", en: "to drink / have", note: "infinitive verb" },
+      { es: "un café", en: "a coffee", note: "noun" },
+    ],
+    tip: "Use 'tomar' (literally 'to take') for having drinks! Swap 'un café' for 'una pinta' (a beer in Panama slang!).",
+  },
+  {
+    id: "soc-07",
+    module: "social",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¿Nos tomamos una pinta?",
+    english: "Shall we grab a beer?",
+    phonetic: "nohs toh-MAH-mohs OO-nah PEEN-tah",
+    breakdown: [
+      { es: "Nos tomamos", en: "shall we have (for ourselves)", note: "verb (tomarse)" },
+      { es: "una", en: "a / one", note: "feminine article" },
+      { es: "pinta", en: "beer (Panama slang!)", note: "local word for cerveza" },
+    ],
+    tip: "In Panama, a cold beer (like Balboa or Atlas) is universally called 'una pinta' or 'una fría' (a cold one)!",
+  },
+  {
+    id: "soc-08",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿Qué planes tienes este fin de semana?",
+    english: "What plans do you have this weekend?",
+    phonetic: "keh PLAH-nehs TYEH-nehs EHS-teh feen deh seh-MAH-nah",
+    breakdown: [
+      { es: "Qué planes", en: "what plans", note: "question + noun" },
+      { es: "tienes", en: "do you have", note: "verb (tener)" },
+      { es: "este", en: "this", note: "demonstrative" },
+      { es: "fin de semana", en: "weekend (lit. end of week)", note: "noun phrase" },
+    ],
+    tip: "Great Friday conversation starter with coworkers, neighbors, or new friends.",
+  },
+  {
+    id: "soc-09",
+    module: "social",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Me encanta Panamá",
+    english: "I love Panama",
+    phonetic: "meh ehn-KAHN-tah pah-nah-MAH",
+    breakdown: [
+      { es: "Me", en: "to me", note: "indirect pronoun" },
+      { es: "encanta", en: "it enchants / delights", note: "verb (encantar)" },
+      { es: "Panamá", en: "Panama", note: "proper noun" },
+    ],
+    tip: "Literally 'Panama enchants me'—the same grammar as 'Me gusta' (I like), just stronger!",
+  },
+  {
+    id: "soc-10",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¿Qué lugar me recomiendas visitar?",
+    english: "What place do you recommend I visit?",
+    phonetic: "keh loo-GAHR meh reh-koh-MYEHN-dahs bee-see-TAHR",
+    breakdown: [
+      { es: "Qué lugar", en: "what place", note: "question + noun" },
+      { es: "me recomiendas", en: "do you recommend to me", note: "verb (recomendar)" },
+      { es: "visitar", en: "to visit", note: "infinitive verb" },
+    ],
+    tip: "Panamanians are proud of their country—ask this and you'll get amazing recommendations for beaches, El Valle, Boquete, and hidden restaurants.",
+  },
+  {
+    id: "soc-11",
+    module: "social",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Nos vemos pronto",
+    english: "See you soon",
+    phonetic: "nohs BEH-mohs PROHN-toh",
+    breakdown: [
+      { es: "Nos", en: "each other", note: "reciprocal pronoun" },
+      { es: "vemos", en: "we see", note: "verb (ver)" },
+      { es: "pronto", en: "soon", note: "adverb" },
+    ],
+    tip: "Literally 'We see each other soon.' Friendly and works for any goodbye.",
+  },
+  {
+    id: "soc-12",
+    module: "social",
+    level: 2,
+    isPanamanian: false,
+    spanish: "¡Cuídate mucho!",
+    english: "Take good care of yourself!",
+    phonetic: "KWEE-dah-teh MOO-choh",
+    breakdown: [
+      { es: "Cuídate", en: "take care of yourself", note: "reflexive command (cuidarse)" },
+      { es: "mucho", en: "a lot / much", note: "adverb" },
+    ],
+    tip: "A very warm, heartfelt way Panamanians say goodbye to friends and neighbors.",
+  },
+];
+
+
+/**
+ * SM-2 Spaced Repetition Engine, Progress Persistence, and Custom Vocab helpers.
+ * Pure ES module with zero external dependencies.
+ */
+
+const STORAGE_KEY = "xopa_panama_spanish_v1";
+const DAILY_GOAL_DEFAULT = 15;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const RATINGS = {
+  again: { quality: 0, label: "Again", hint: "Forgot — see soon" },
+  hard: { quality: 3, label: "Hard", hint: "Tricky — shorter gap" },
+  good: { quality: 4, label: "Good", hint: "Got it — normal gap" },
+  easy: { quality: 5, label: "Easy", hint: "Effortless — longer gap" },
+};
+
+/**
+ * Create a fresh default card progress record.
+ */
+function createInitialProgress(cardId) {
+  return {
+    cardId,
+    repetitions: 0,
+    intervalDays: 0,
+    easeFactor: 2.5,
+    lapses: 0,
+    nextReviewAt: 0,
+    lastReviewedAt: 0,
+  };
+}
+
+/**
+ * Create a fresh app state object.
+ */
+function createInitialState() {
+  return {
+    version: 1,
+    progress: {},
+    customCards: [],
+    streak: {
+      count: 0,
+      lastStudyDate: null,
+    },
+    dailyLog: {}, // { "YYYY-MM-DD": numberOfReviews }
+    settings: {
+      dailyGoal: DAILY_GOAL_DEFAULT,
+      reverseMode: false, // false = Spanish -> English, true = English -> Spanish
+      showPhonetic: true,
+    },
+  };
+}
+
+/**
+ * Format a timestamp as local YYYY-MM-DD string.
+ */
+function toDateKey(timestamp = Date.now()) {
+  const d = new Date(timestamp);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+/**
+ * Compute next SM-2 scheduling state for a card given a rating key ("again" | "hard" | "good" | "easy").
+ */
+function reviewCard(prevProgress, ratingKey, now = Date.now()) {
+  const rating = RATINGS[ratingKey];
+  if (!rating) {
+    throw new Error(`Invalid rating: ${ratingKey}`);
+  }
+
+  const base = prevProgress
+    ? { ...prevProgress }
+    : createInitialProgress(prevProgress?.cardId || "");
+
+  let { repetitions, intervalDays, easeFactor, lapses } = base;
+  const q = rating.quality;
+
+  if (q < 3) {
+    // Again: reset repetition streak, re-queue in ~10 minutes
+    repetitions = 0;
+    intervalDays = 0;
+    lapses += 1;
+    easeFactor = Math.max(1.3, Number((easeFactor - 0.2).toFixed(2)));
+    return {
+      ...base,
+      repetitions,
+      intervalDays,
+      easeFactor,
+      lapses,
+      lastReviewedAt: now,
+      nextReviewAt: now + 10 * 60 * 1000,
+    };
+  }
+
+  // Successful recall (Hard / Good / Easy)
+  if (repetitions === 0) {
+    intervalDays = ratingKey === "easy" ? 4 : ratingKey === "hard" ? 1 : 1;
+  } else if (repetitions === 1) {
+    intervalDays = ratingKey === "easy" ? 8 : ratingKey === "hard" ? 3 : 6;
+  } else {
+    const multiplier =
+      ratingKey === "hard" ? 1.2 : ratingKey === "easy" ? easeFactor * 1.3 : easeFactor;
+    intervalDays = Math.max(1, Math.round(intervalDays * multiplier));
+  }
+
+  repetitions += 1;
+
+  // Standard SM-2 ease factor update with 1.3 floor
+  const efDelta = 0.1 - (5 - q) * (0.08 + (5 - q) * 0.02);
+  easeFactor = Math.max(1.3, Number((easeFactor + efDelta).toFixed(2)));
+
+  return {
+    ...base,
+    repetitions,
+    intervalDays,
+    easeFactor,
+    lapses,
+    lastReviewedAt: now,
+    nextReviewAt: now + intervalDays * DAY_MS,
+  };
+}
+
+/**
+ * Preview human-readable next interval label for each rating button.
+ */
+function previewIntervals(prevProgress, now = Date.now()) {
+  const out = {};
+  for (const key of Object.keys(RATINGS)) {
+    const next = reviewCard(prevProgress, key, now);
+    if (next.intervalDays === 0) {
+      out[key] = "10 min";
+    } else if (next.intervalDays === 1) {
+      out[key] = "1 day";
+    } else if (next.intervalDays < 30) {
+      out[key] = `${next.intervalDays} days`;
+    } else {
+      const months = Math.round(next.intervalDays / 30);
+      out[key] = months === 1 ? "1 mo" : `${months} mos`;
+    }
+  }
+  return out;
+}
+
+/**
+ * Determine card mastery status: "new" | "learning" | "mastered".
+ */
+function getCardStatus(progress) {
+  if (!progress || progress.lastReviewedAt === 0) return "new";
+  if (progress.repetitions >= 3 && progress.intervalDays >= 14) return "mastered";
+  return "learning";
+}
+
+/**
+ * Build the prioritized study queue.
+ * Order:
+ *  1. Due reviews (most overdue first)
+ *  2. New cards ordered by level ascending (Level 1 survival first)
+ */
+function buildStudyQueue(allCards, progressMap, { moduleFilter = "all", now = Date.now(), maxNew = 12 } = {}) {
+  const filtered =
+    moduleFilter === "all"
+      ? allCards
+      : allCards.filter((c) => c.module === moduleFilter);
+
+  const due = [];
+  const fresh = [];
+
+  for (const card of filtered) {
+    const p = progressMap[card.id];
+    if (!p || p.lastReviewedAt === 0) {
+      fresh.push(card);
+    } else if (p.nextReviewAt <= now) {
+      due.push({ card, nextReviewAt: p.nextReviewAt });
+    }
+  }
+
+  due.sort((a, b) => a.nextReviewAt - b.nextReviewAt);
+  fresh.sort((a, b) => (a.level || 1) - (b.level || 1));
+
+  return [...due.map((item) => item.card), ...fresh.slice(0, maxNew)];
+}
+
+/**
+ * Update streak and daily review count after completing a review.
+ */
+function recordStudyActivity(state, now = Date.now()) {
+  const todayKey = toDateKey(now);
+  const yesterdayKey = toDateKey(now - DAY_MS);
+
+  const prevCount = state.dailyLog[todayKey] || 0;
+  const dailyLog = { ...state.dailyLog, [todayKey]: prevCount + 1 };
+
+  let streakCount = state.streak?.count || 0;
+  const lastDate = state.streak?.lastStudyDate || null;
+
+  if (lastDate === todayKey) {
+    // Already counted today
+  } else if (lastDate === yesterdayKey) {
+    streakCount += 1;
+  } else {
+    streakCount = 1;
+  }
+
+  return {
+    ...state,
+    dailyLog,
+    streak: {
+      count: streakCount,
+      lastStudyDate: todayKey,
+    },
+  };
+}
+
+/**
+ * Compute high-level summary statistics across all cards.
+ */
+function computeStats(allCards, state, now = Date.now()) {
+  let mastered = 0;
+  let learning = 0;
+  let dueNow = 0;
+  let newCount = 0;
+
+  const byModule = {};
+
+  for (const card of allCards) {
+    if (!byModule[card.module]) {
+      byModule[card.module] = { total: 0, mastered: 0, learning: 0, due: 0 };
+    }
+    byModule[card.module].total += 1;
+
+    const p = state.progress[card.id];
+    const status = getCardStatus(p);
+    if (status === "new") {
+      newCount += 1;
+    } else if (status === "mastered") {
+      mastered += 1;
+      byModule[card.module].mastered += 1;
+    } else {
+      learning += 1;
+      byModule[card.module].learning += 1;
+    }
+
+    if (p && p.lastReviewedAt > 0 && p.nextReviewAt <= now) {
+      dueNow += 1;
+      byModule[card.module].due += 1;
+    }
+  }
+
+  const todayKey = toDateKey(now);
+  const todayReviews = state.dailyLog?.[todayKey] || 0;
+
+  // Check if streak is still active (studied today or yesterday)
+  const yesterdayKey = toDateKey(now - DAY_MS);
+  const lastDate = state.streak?.lastStudyDate;
+  const activeStreak =
+    lastDate === todayKey || lastDate === yesterdayKey ? state.streak.count : 0;
+
+  return {
+    total: allCards.length,
+    mastered,
+    learning,
+    newCount,
+    dueNow,
+    todayReviews,
+    dailyGoal: state.settings?.dailyGoal || DAILY_GOAL_DEFAULT,
+    streak: activeStreak,
+    byModule,
+  };
+}
+
+/**
+ * Create a validated custom vocabulary card from user input.
+ */
+function createCustomCard(input, now = Date.now()) {
+  const spanish = String(input?.spanish || "").trim();
+  const english = String(input?.english || "").trim();
+  if (!spanish || !english) {
+    throw new Error("Both Spanish and English fields are required.");
+  }
+
+  const phonetic = String(input?.phonetic || "").trim();
+  const tip = String(input?.tip || "").trim() || "Added from your personal Panama vocabulary notebook.";
+  const module = String(input?.module || "custom").trim() || "custom";
+  const level = Number(input?.level) || 1;
+  const isPanamanian = Boolean(input?.isPanamanian);
+
+  let breakdown = [];
+  if (Array.isArray(input?.breakdown) && input.breakdown.length > 0) {
+    breakdown = input.breakdown
+      .filter((b) => b && String(b.es || "").trim())
+      .map((b) => ({
+        es: String(b.es).trim(),
+        en: String(b.en || "").trim() || "—",
+        note: String(b.note || "").trim() || "word",
+      }));
+  } else if (typeof input?.breakdownText === "string" && input.breakdownText.trim()) {
+    // Parse lines like "palabra = word"
+    breakdown = input.breakdownText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [esPart, enPart] = line.split("=").map((s) => s.trim());
+        return {
+          es: esPart || line,
+          en: enPart || "—",
+          note: "custom breakdown",
+        };
+      });
+  } else {
+    breakdown = [{ es: spanish, en: english, note: "phrase" }];
+  }
+
+  return {
+    id: `custom-${now}-${Math.random().toString(36).slice(2, 6)}`,
+    module,
+    level,
+    isPanamanian,
+    isCustom: true,
+    spanish,
+    english,
+    phonetic: phonetic || spanish,
+    breakdown,
+    tip,
+  };
+}
+
+/**
+ * Serialize state to a formatted JSON backup string.
+ */
+function exportStateJson(state) {
+  return JSON.stringify(
+    {
+      app: "xopa-panama-spanish",
+      exportedAt: new Date().toISOString(),
+      state,
+    },
+    null,
+    2
+  );
+}
+
+/**
+ * Parse and validate an imported JSON backup string.
+ */
+function importStateJson(jsonString) {
+  let parsed;
+  try {
+    parsed = JSON.parse(jsonString);
+  } catch {
+    throw new Error("Invalid JSON file.");
+  }
+
+  const candidate = parsed?.state || parsed;
+  if (!candidate || typeof candidate !== "object") {
+    throw new Error("Backup file does not contain valid state.");
+  }
+
+  const base = createInitialState();
+  return {
+    ...base,
+    progress:
+      candidate.progress && typeof candidate.progress === "object"
+        ? candidate.progress
+        : {},
+    customCards: Array.isArray(candidate.customCards) ? candidate.customCards : [],
+    streak:
+      candidate.streak && typeof candidate.streak === "object"
+        ? {
+            count: Number(candidate.streak.count) || 0,
+            lastStudyDate: candidate.streak.lastStudyDate || null,
+          }
+        : base.streak,
+    dailyLog:
+      candidate.dailyLog && typeof candidate.dailyLog === "object"
+        ? candidate.dailyLog
+        : {},
+    settings: {
+      ...base.settings,
+      ...(candidate.settings && typeof candidate.settings === "object"
+        ? candidate.settings
+        : {}),
+    },
+  };
+}
+
+
+/**
+ * Xopa! — Panama Spanish Coach UI Application
+ * Connects curriculum.js and srs.js to a responsive 4-tab interactive interface.
+ */
+
+
+
+const THEME_KEY = "xopa_theme_pref";
+
+function initApp(rootEl) {
+  let state = loadState();
+  let activeTab = "study"; // "study" | "phrasebook" | "builder" | "vocab"
+  let studyModule = "all";
+  let studyQueue = [];
+  let isRevealed = false;
+  let selectedWordIdx = 0;
+
+  // Phrasebook filters
+  let phraseModule = "all";
+  let phraseLevel = "all";
+  let phrasePanamaOnly = false;
+  let phraseSearch = "";
+  let expandedCardId = null;
+
+  // Sentence Builder state
+  let builderCard = null;
+  let builderTiles = [];
+  let builderChosen = [];
+  let builderStatus = "idle"; // "idle" | "correct" | "wrong"
+  let builderScore = { correct: 0, total: 0 };
+
+  let toastTimer = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createInitialState();
+      return importStateJson(raw);
+    } catch {
+      return createInitialState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function getAllCards() {
+    return [...CURRICULUM, ...(state.customCards || [])];
+  }
+
+  function refreshStudyQueue() {
+    studyQueue = buildStudyQueue(getAllCards(), state.progress, {
+      moduleFilter: studyModule,
+      maxNew: 15,
+    });
+    isRevealed = false;
+    selectedWordIdx = 0;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("xopa-toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  // Web Speech API Pronunciation (Latin American Spanish preferred)
+  function speakSpanish(text, rate = 1.0) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      showToast("Audio not supported in this browser — use the phonetic guide!");
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = rate;
+      utter.lang = "es-PA";
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred =
+        voices.find((v) => /^es[-_]PA/i.test(v.lang)) ||
+        voices.find((v) => /^es[-_](419|MX|CO|US|CR)/i.test(v.lang)) ||
+        voices.find((v) => /^es/i.test(v.lang));
+      if (preferred) {
+        utter.voice = preferred;
+        utter.lang = preferred.lang;
+      }
+      window.speechSynthesis.speak(utter);
+    } catch {
+      showToast("Couldn't play audio — use the phonetic guide below.");
+    }
+  }
+
+  function applyTheme(theme) {
+    if (document.body.classList.contains("artifact-mode")) return;
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore
+    }
+  }
+
+  function initTheme() {
+    if (document.body.classList.contains("artifact-mode")) return;
+    let saved = null;
+    try {
+      saved = localStorage.getItem(THEME_KEY);
+    } catch {
+      // ignore
+    }
+    if (saved === "dark" || saved === "light") {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getModuleTitle(moduleId) {
+    if (moduleId === "custom") return "My Vocab";
+    const found = MODULES.find((m) => m.id === moduleId);
+    return found ? found.title : moduleId;
+  }
+
+  function levelLabel(level) {
+    if (level === 1) return "L1 Survival";
+    if (level === 2) return "L2 Everyday";
+    return "L3 Local";
+  }
+
+  // Sentence Builder helpers
+  function pickBuilderCard() {
+    const candidates = getAllCards().filter(
+      (c) => Array.isArray(c.breakdown) && c.breakdown.length >= 2 && !c.spanish.includes("/")
+    );
+    if (candidates.length === 0) {
+      builderCard = null;
+      return;
+    }
+    // Prefer Level 1 & 2 cards for beginners
+    const pool = candidates.filter((c) => c.level <= 2);
+    const list = pool.length > 0 ? pool : candidates;
+    const prevId = builderCard?.id;
+    let next = list[Math.floor(Math.random() * list.length)];
+    if (list.length > 1 && next.id === prevId) {
+      next = list[(list.indexOf(next) + 1) % list.length];
+    }
+    builderCard = next;
+    const tokens = next.breakdown.map((b, idx) => ({
+      id: `${next.id}-t-${idx}`,
+      text: b.es,
+      en: b.en,
+    }));
+    // Fisher-Yates shuffle
+    const shuffled = [...tokens];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    builderTiles = shuffled;
+    builderChosen = [];
+    builderStatus = "idle";
+  }
+
+  function normalizeSentence(str) {
+    return str
+      .toLowerCase()
+      .replace(/[¿?¡!.,]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // -------------------------------------------------------------------------
+  // Render Functions
+  // -------------------------------------------------------------------------
+
+  function renderHeader(stats) {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const goalPct = Math.min(100, Math.round((stats.todayReviews / stats.dailyGoal) * 100));
+
+    return `
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">X!</div>
+          <div>
+            <h1>Xopa! Panama Spanish</h1>
+            <p class="brand-sub">Grow your vocabulary &amp; know every word you say</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-theme-toggle" class="icon-btn theme-toggle-btn" type="button" title="Switch light or dark theme">
+            ${isDark ? "☀️ Light" : "🌙 Dark"}
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-strip" aria-label="Learning progress">
+        <div class="stat-card">
+          <div class="stat-label">Due to Review</div>
+          <div class="stat-value">${stats.dueNow}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mastered</div>
+          <div class="stat-value">${stats.mastered} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">/ ${stats.total}</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value">${stats.streak} ${stats.streak === 1 ? "day" : "days"}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today's Goal</div>
+          <div class="stat-value">${stats.todayReviews} <span style="font-size:13px;font-weight:500;color:var(--text-muted)">/ ${stats.dailyGoal}</span></div>
+          <div class="goal-bar-track"><div class="goal-bar-fill" style="width:${goalPct}%"></div></div>
+        </div>
+      </section>
+
+      <nav class="nav-tabs" role="tablist" aria-label="App sections">
+        <button class="nav-tab ${activeTab === "study" ? "active" : ""}" data-tab="study" role="tab" aria-selected="${activeTab === "study"}">Study Flashcards</button>
+        <button class="nav-tab ${activeTab === "phrasebook" ? "active" : ""}" data-tab="phrasebook" role="tab" aria-selected="${activeTab === "phrasebook"}">Phrasebook (${stats.total})</button>
+        <button class="nav-tab ${activeTab === "builder" ? "active" : ""}" data-tab="builder" role="tab" aria-selected="${activeTab === "builder"}">Sentence Builder</button>
+        <button class="nav-tab ${activeTab === "vocab" ? "active" : ""}" data-tab="vocab" role="tab" aria-selected="${activeTab === "vocab"}">My Vocab (${state.customCards.length})</button>
+      </nav>
+    `;
+  }
+
+  function renderStudyTab() {
+    const moduleOptions = [
+      `<option value="all" ${studyModule === "all" ? "selected" : ""}>Recommended Mix (Survival First)</option>`,
+      ...MODULES.map(
+        (m) =>
+          `<option value="${m.id}" ${studyModule === m.id ? "selected" : ""}>${escapeHtml(m.title)}</option>`
+      ),
+      ...(state.customCards.length > 0
+        ? [`<option value="custom" ${studyModule === "custom" ? "selected" : ""}>My Vocab Only</option>`]
+        : []),
+    ].join("");
+
+    const controls = `
+      <div class="controls-row">
+        <div class="control-group">
+          <select id="study-module-select" class="select-input" aria-label="Filter study deck by module">
+            ${moduleOptions}
+          </select>
+          <span class="badge">${studyQueue.length} in queue</span>
+        </div>
+        <div class="control-group">
+          <button id="toggle-reverse" class="toggle-chip ${state.settings.reverseMode ? "active" : ""}" type="button">
+            ${state.settings.reverseMode ? "EN → ES" : "ES → EN"}
+          </button>
+          <button id="toggle-phonetic" class="toggle-chip ${state.settings.showPhonetic ? "active" : ""}" type="button">
+            Phonetic Guide
+          </button>
+        </div>
+      </div>
+    `;
+
+    if (studyQueue.length === 0) {
+      return `
+        ${controls}
+        <div class="empty-state">
+          <h2>¡Excelente trabajo! You're caught up.</h2>
+          <p>All due cards in this deck are reviewed for now. Try another module, practice Sentence Builder, or add a new word you heard today.</p>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+            <button id="btn-study-again" class="btn btn-primary" type="button">Load More Cards</button>
+            <button id="btn-go-builder" class="btn btn-secondary" type="button">Try Sentence Builder</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const card = studyQueue[0];
+    const progress = state.progress[card.id];
+    const status = getCardStatus(progress);
+    const intervals = previewIntervals(progress);
+    const frontText = state.settings.reverseMode ? card.english : card.spanish;
+    const backText = state.settings.reverseMode ? card.spanish : card.english;
+    const selectedWord = card.breakdown[selectedWordIdx] || card.breakdown[0];
+
+    return `
+      ${controls}
+      <article class="flashcard" aria-live="polite">
+        <div class="card-meta">
+          <div class="badge-row">
+            <span class="badge">${escapeHtml(getModuleTitle(card.module))}</span>
+            <span class="badge badge-level-${card.level}">${levelLabel(card.level)}</span>
+            ${card.isPanamanian ? `<span class="badge badge-panama">Panama Local</span>` : ""}
+          </div>
+          <span class="badge">${status === "new" ? "New" : status === "mastered" ? "Mastered" : "Learning"}</span>
+        </div>
+
+        <div class="card-prompt">
+          <h2 class="card-main-text">${escapeHtml(frontText)}</h2>
+          ${
+            !state.settings.reverseMode && state.settings.showPhonetic
+              ? `<p class="card-phonetic">${escapeHtml(card.phonetic)}</p>`
+              : `<div style="height:8px"></div>`
+          }
+          <div class="audio-row">
+            ${
+              !state.settings.reverseMode || isRevealed
+                ? `
+                  <button id="btn-speak-normal" class="btn btn-secondary btn-sm" type="button">🔊 Listen</button>
+                  <button id="btn-speak-slow" class="btn btn-secondary btn-sm" type="button">🐢 Slow (0.7×)</button>
+                `
+                : ""
+            }
+          </div>
+        </div>
+
+        ${
+          !isRevealed
+            ? `
+              <div style="display:flex;justify-content:center;margin-top:8px">
+                <button id="btn-reveal" class="btn btn-primary" style="min-width:220px" type="button">
+                  Show Meaning &amp; Breakdown
+                </button>
+              </div>
+              <p class="shortcut-hint">Shortcuts: Space to flip • A to listen • S for slow</p>
+            `
+            : `
+              <div class="reveal-area">
+                <p class="answer-translation">${escapeHtml(backText)}</p>
+                ${
+                  state.settings.reverseMode && state.settings.showPhonetic
+                    ? `<p class="card-phonetic" style="text-align:center">${escapeHtml(card.phonetic)}</p>`
+                    : ""
+                }
+
+                <p class="section-kicker">Word-by-Word Breakdown (tap any word)</p>
+                <div class="breakdown-grid">
+                  ${card.breakdown
+                    .map(
+                      (item, idx) => `
+                        <button
+                          type="button"
+                          class="word-pill ${idx === selectedWordIdx ? "selected" : ""}"
+                          data-word-idx="${idx}"
+                        >
+                          <span class="word-es">${escapeHtml(item.es)}</span>
+                          <span class="word-en">${escapeHtml(item.en)}</span>
+                        </button>
+                      `
+                    )
+                    .join("")}
+                </div>
+
+                ${
+                  selectedWord
+                    ? `
+                      <div class="word-note-banner">
+                        <strong>${escapeHtml(selectedWord.es)}</strong> → ${escapeHtml(selectedWord.en)}
+                        <span style="color:var(--text-muted)"> (${escapeHtml(selectedWord.note)})</span>
+                      </div>
+                    `
+                    : ""
+                }
+
+                <div class="panama-tip">
+                  <strong>Panama Note:</strong> ${escapeHtml(card.tip)}
+                </div>
+
+                <div class="rating-grid">
+                  <button class="rate-btn" data-rate="again" type="button">
+                    <strong>Again</strong>
+                    <span>${intervals.again}</span>
+                  </button>
+                  <button class="rate-btn" data-rate="hard" type="button">
+                    <strong>Hard</strong>
+                    <span>${intervals.hard}</span>
+                  </button>
+                  <button class="rate-btn" data-rate="good" type="button">
+                    <strong>Good</strong>
+                    <span>${intervals.good}</span>
+                  </button>
+                  <button class="rate-btn" data-rate="easy" type="button">
+                    <strong>Easy</strong>
+                    <span>${intervals.easy}</span>
+                  </button>
+                </div>
+                <p class="shortcut-hint">Rate with keys 1–4 • A to listen • S for slow</p>
+              </div>
+            `
+        }
+      </article>
+    `;
+  }
+
+  function renderPhrasebookTab(stats) {
+    const allCards = getAllCards();
+    const query = phraseSearch.trim().toLowerCase();
+
+    const filtered = allCards.filter((card) => {
+      if (phraseModule !== "all" && card.module !== phraseModule) return false;
+      if (phraseLevel !== "all" && String(card.level) !== phraseLevel) return false;
+      if (phrasePanamaOnly && !card.isPanamanian) return false;
+      if (query) {
+        const hay = `${card.spanish} ${card.english} ${card.tip} ${card.phonetic}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    const modulePills = [
+      `<button class="module-pill ${phraseModule === "all" ? "active" : ""}" data-pb-module="all" type="button">All (${allCards.length})</button>`,
+      ...MODULES.map((m) => {
+        const ms = stats.byModule[m.id] || { total: 0, mastered: 0 };
+        return `<button class="module-pill ${phraseModule === m.id ? "active" : ""}" data-pb-module="${m.id}" type="button">${escapeHtml(m.title)} (${ms.mastered}/${ms.total})</button>`;
+      }),
+      ...(state.customCards.length > 0
+        ? [`<button class="module-pill ${phraseModule === "custom" ? "active" : ""}" data-pb-module="custom" type="button">My Vocab (${state.customCards.length})</button>`]
+        : []),
+    ].join("");
+
+    return `
+      <div class="module-pills" role="group" aria-label="Filter by module">
+        ${modulePills}
+      </div>
+
+      <div class="controls-row">
+        <div style="flex:1;min-width:200px">
+          <input id="pb-search" class="text-input" type="search" placeholder="Search Spanish, English, or Panama tips..." value="${escapeHtml(phraseSearch)}" />
+        </div>
+        <div class="control-group">
+          <select id="pb-level" class="select-input" aria-label="Filter by level">
+            <option value="all" ${phraseLevel === "all" ? "selected" : ""}>All Levels</option>
+            <option value="1" ${phraseLevel === "1" ? "selected" : ""}>L1 Survival</option>
+            <option value="2" ${phraseLevel === "2" ? "selected" : ""}>L2 Everyday</option>
+            <option value="3" ${phraseLevel === "3" ? "selected" : ""}>L3 Local</option>
+          </select>
+          <button id="pb-panama-toggle" class="toggle-chip ${phrasePanamaOnly ? "active" : ""}" type="button">
+            Panama Local Only
+          </button>
+          ${
+            phraseModule !== "all"
+              ? `<button id="pb-practice-module" class="btn btn-primary btn-sm" type="button">Practice Module</button>`
+              : ""
+          }
+        </div>
+      </div>
+
+      <div class="phrase-list">
+        ${
+          filtered.length === 0
+            ? `<div class="empty-state"><h2>No matching phrases</h2><p>Try clearing your search or switching filters.</p></div>`
+            : filtered
+                .map((card) => {
+                  const isOpen = expandedCardId === card.id;
+                  const status = getCardStatus(state.progress[card.id]);
+                  return `
+                    <div class="phrase-card">
+                      <div class="phrase-header">
+                        <div>
+                          <div class="badge-row" style="margin-bottom:6px">
+                            <span class="badge badge-level-${card.level}">${levelLabel(card.level)}</span>
+                            ${card.isPanamanian ? `<span class="badge badge-panama">Panama Local</span>` : ""}
+                            ${status === "mastered" ? `<span class="badge badge-level-1">Mastered</span>` : ""}
+                          </div>
+                          <h3 class="phrase-es">${escapeHtml(card.spanish)}</h3>
+                          <p class="phrase-en">${escapeHtml(card.english)}</p>
+                        </div>
+                        <div class="phrase-actions">
+                          <button class="icon-btn" data-speak="${escapeHtml(card.spanish)}" type="button" title="Listen">🔊</button>
+                          <button class="icon-btn" data-expand="${card.id}" type="button">${isOpen ? "Hide" : "Breakdown"}</button>
+                        </div>
+                      </div>
+                      ${
+                        isOpen
+                          ? `
+                            <div class="phrase-details">
+                              <p class="card-phonetic" style="margin-bottom:12px">Pronunciation: ${escapeHtml(card.phonetic)}</p>
+                              <p class="section-kicker">Word-by-Word Breakdown</p>
+                              <div class="breakdown-grid">
+                                ${card.breakdown
+                                  .map(
+                                    (b) => `
+                                      <div class="word-pill" style="cursor:default">
+                                        <span class="word-es">${escapeHtml(b.es)}</span>
+                                        <span class="word-en">${escapeHtml(b.en)} • ${escapeHtml(b.note)}</span>
+                                      </div>
+                                    `
+                                  )
+                                  .join("")}
+                              </div>
+                              <div class="panama-tip" style="margin-bottom:0">
+                                <strong>Panama Note:</strong> ${escapeHtml(card.tip)}
+                              </div>
+                            </div>
+                          `
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("")
+        }
+      </div>
+    `;
+  }
+
+  function renderBuilderTab() {
+    if (!builderCard) pickBuilderCard();
+    if (!builderCard) {
+      return `<div class="empty-state"><h2>No builder exercises available</h2></div>`;
+    }
+
+    const usedIds = new Set(builderChosen.map((t) => t.id));
+
+    return `
+      <div class="controls-row">
+        <div class="badge-row">
+          <span class="badge">${escapeHtml(getModuleTitle(builderCard.module))}</span>
+          <span class="badge badge-level-${builderCard.level}">${levelLabel(builderCard.level)}</span>
+          ${builderCard.isPanamanian ? `<span class="badge badge-panama">Panama Local</span>` : ""}
+        </div>
+        <span class="badge">Session Score: ${builderScore.correct} / ${builderScore.total}</span>
+      </div>
+
+      <section class="builder-box">
+        <p class="section-kicker">Build this phrase in Spanish</p>
+        <h2 style="margin:0 0 6px;font-size:22px">${escapeHtml(builderCard.english)}</h2>
+        <p style="margin:0;font-size:13px;color:var(--text-muted)">Tap the Spanish word tiles below in order so you know what each piece means.</p>
+
+        <div class="builder-dropzone" aria-label="Your assembled Spanish phrase">
+          ${
+            builderChosen.length === 0
+              ? `<span style="color:var(--text-muted);font-size:14px">Tap word tiles below to assemble the phrase...</span>`
+              : builderChosen
+                  .map(
+                    (tile, idx) => `
+                      <button class="word-tile placed" data-remove-tile="${idx}" type="button" title="Tap to remove">
+                        ${escapeHtml(tile.text)}
+                      </button>
+                    `
+                  )
+                  .join("")
+          }
+        </div>
+
+        <div class="tile-bank" aria-label="Available Spanish word tiles">
+          ${builderTiles
+            .map(
+              (tile) => `
+                <button
+                  class="word-tile ${usedIds.has(tile.id) ? "used" : ""}"
+                  data-pick-tile="${tile.id}"
+                  type="button"
+                >
+                  ${escapeHtml(tile.text)}
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+
+        ${
+          builderStatus === "correct"
+            ? `
+              <div class="feedback-banner feedback-correct">
+                ¡Exacto! "${escapeHtml(builderCard.spanish)}" — ${escapeHtml(builderCard.phonetic)}
+              </div>
+              <div class="panama-tip">
+                <strong>Panama Note:</strong> ${escapeHtml(builderCard.tip)}
+              </div>
+            `
+            : builderStatus === "wrong"
+              ? `
+                <div class="feedback-banner feedback-wrong">
+                  Not quite yet! Target order: <strong>${escapeHtml(builderCard.breakdown.map((b) => b.es).join(" "))}</strong>
+                </div>
+              `
+              : ""
+        }
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${
+            builderStatus === "idle"
+              ? `
+                <button id="btn-builder-check" class="btn btn-primary" type="button">Check Phrase</button>
+                <button id="btn-builder-clear" class="btn btn-secondary" type="button">Clear</button>
+                <button id="btn-builder-hint" class="btn btn-secondary" type="button">Hint (First Word)</button>
+              `
+              : `
+                <button id="btn-builder-next" class="btn btn-primary" type="button">Next Phrase →</button>
+                <button id="btn-builder-listen" class="btn btn-secondary" type="button">🔊 Listen</button>
+                ${
+                  builderStatus === "wrong"
+                    ? `<button id="btn-builder-retry" class="btn btn-secondary" type="button">Try Again</button>`
+                    : ""
+                }
+              `
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  function renderVocabTab() {
+    const customList = state.customCards || [];
+    return `
+      <div class="panel-grid">
+        <section class="panel-card">
+          <h2>Add a Word or Phrase You Heard</h2>
+          <p class="panel-desc">Heard something new in Panama? Save it here and it automatically joins your spaced-repetition flashcards.</p>
+          <form id="custom-vocab-form">
+            <div class="form-field">
+              <label for="cv-spanish">Spanish Phrase *</label>
+              <input id="cv-spanish" class="text-input" type="text" required placeholder="e.g. ¿Me da un raspao de limón?" />
+            </div>
+            <div class="form-field">
+              <label for="cv-english">English Meaning *</label>
+              <input id="cv-english" class="text-input" type="text" required placeholder="e.g. Can I get a lime shaved ice?" />
+            </div>
+            <div class="form-field">
+              <label for="cv-phonetic">Phonetic Guide (optional)</label>
+              <input id="cv-phonetic" class="text-input" type="text" placeholder="e.g. meh dah oon rahs-PAH-oh deh lee-MOHN" />
+            </div>
+            <div class="form-field">
+              <label for="cv-breakdown">Word-by-Word Breakdown (optional, one per line: spanish = english)</label>
+              <textarea id="cv-breakdown" class="textarea-input" rows="3" placeholder="Me da = give me&#10;un raspao = a shaved ice&#10;de limón = of lime"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="cv-tip">Personal Note / Where You Heard It (optional)</label>
+              <input id="cv-tip" class="text-input" type="text" placeholder="e.g. Street cart on Cinta Costera!" />
+            </div>
+            <div class="form-field" style="display:flex;align-items:center;gap:8px">
+              <input id="cv-panama" type="checkbox" checked />
+              <label for="cv-panama" style="margin:0;font-weight:500">Tag as Panama Local expression</label>
+            </div>
+            <button class="btn btn-primary" type="submit">Save to My Flashcards</button>
+          </form>
+        </section>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <section class="panel-card">
+            <h2>Backup &amp; Restore Progress</h2>
+            <p class="panel-desc">Your SRS progress and custom words are saved locally in this browser. Export a JSON backup anytime.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button id="btn-export-json" class="btn btn-secondary btn-sm" type="button">⬇ Export JSON</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer">
+                ⬆ Import JSON
+                <input id="input-import-json" type="file" accept="application/json" style="display:none" />
+              </label>
+              <button id="btn-reset-progress" class="btn btn-danger btn-sm" type="button">Reset Progress</button>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <h2>My Saved Words (${customList.length})</h2>
+            ${
+              customList.length === 0
+                ? `<p class="panel-desc" style="margin-bottom:0">No custom cards yet. Add your first phrase on the left!</p>`
+                : `
+                  <div style="display:grid;gap:8px">
+                    ${customList
+                      .map(
+                        (c) => `
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:10px">
+                            <div>
+                              <div style="font-weight:700;font-size:14px">${escapeHtml(c.spanish)}</div>
+                              <div style="font-size:13px;color:var(--text-muted)">${escapeHtml(c.english)}</div>
+                            </div>
+                            <button class="btn btn-danger btn-sm" data-delete-custom="${c.id}" type="button">Delete</button>
+                          </div>
+                        `
+                      )
+                      .join("")}
+                  </div>
+                `
+            }
+          </section>
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    const allCards = getAllCards();
+    const stats = computeStats(allCards, state);
+
+    let bodyHtml = "";
+    if (activeTab === "study") bodyHtml = renderStudyTab();
+    else if (activeTab === "phrasebook") bodyHtml = renderPhrasebookTab(stats);
+    else if (activeTab === "builder") bodyHtml = renderBuilderTab();
+    else if (activeTab === "vocab") bodyHtml = renderVocabTab();
+
+    rootEl.innerHTML = `
+      <div class="app-shell">
+        ${renderHeader(stats)}
+        <main>${bodyHtml}</main>
+      </div>
+      <div id="xopa-toast" class="toast" role="status" aria-live="polite"></div>
+    `;
+
+    bindEvents();
+  }
+
+  function handleRate(rateKey) {
+    const card = studyQueue[0];
+    if (!card) return;
+    const prev = state.progress[card.id] || { cardId: card.id, repetitions: 0, intervalDays: 0, easeFactor: 2.5, lapses: 0, nextReviewAt: 0, lastReviewedAt: 0 };
+    const updated = reviewCard(prev, rateKey);
+    state = recordStudyActivity({
+      ...state,
+      progress: {
+        ...state.progress,
+        [card.id]: updated,
+      },
+    });
+    saveState();
+
+    // Remove current card; if "again", re-insert near the front of this session
+    studyQueue.shift();
+    if (rateKey === "again") {
+      const insertAt = Math.min(2, studyQueue.length);
+      studyQueue.splice(insertAt, 0, card);
+    }
+    isRevealed = false;
+    selectedWordIdx = 0;
+    render();
+  }
+
+  function bindEvents() {
+    // Theme toggle
+    const themeBtn = document.getElementById("btn-theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const curr = document.documentElement.getAttribute("data-theme");
+        applyTheme(curr === "dark" ? "light" : "dark");
+        render();
+      });
+    }
+
+    // Navigation tabs
+    rootEl.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.getAttribute("data-tab");
+        if (activeTab === "study" && studyQueue.length === 0) refreshStudyQueue();
+        if (activeTab === "builder" && !builderCard) pickBuilderCard();
+        render();
+      });
+    });
+
+    // Study controls
+    const modSelect = document.getElementById("study-module-select");
+    if (modSelect) {
+      modSelect.addEventListener("change", (e) => {
+        studyModule = e.target.value;
+        refreshStudyQueue();
+        render();
+      });
+    }
+
+    const revBtn = document.getElementById("toggle-reverse");
+    if (revBtn) {
+      revBtn.addEventListener("click", () => {
+        state.settings.reverseMode = !state.settings.reverseMode;
+        saveState();
+        render();
+      });
+    }
+
+    const phonBtn = document.getElementById("toggle-phonetic");
+    if (phonBtn) {
+      phonBtn.addEventListener("click", () => {
+        state.settings.showPhonetic = !state.settings.showPhonetic;
+        saveState();
+        render();
+      });
+    }
+
+    const revealBtn = document.getElementById("btn-reveal");
+    if (revealBtn) {
+      revealBtn.addEventListener("click", () => {
+        isRevealed = true;
+        render();
+      });
+    }
+
+    const speakNormal = document.getElementById("btn-speak-normal");
+    if (speakNormal && studyQueue[0]) {
+      speakNormal.addEventListener("click", () => speakSpanish(studyQueue[0].spanish, 1.0));
+    }
+
+    const speakSlow = document.getElementById("btn-speak-slow");
+    if (speakSlow && studyQueue[0]) {
+      speakSlow.addEventListener("click", () => speakSpanish(studyQueue[0].spanish, 0.7));
+    }
+
+    rootEl.querySelectorAll("[data-word-idx]").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        selectedWordIdx = Number(pill.getAttribute("data-word-idx"));
+        render();
+      });
+    });
+
+    rootEl.querySelectorAll("[data-rate]").forEach((btn) => {
+      btn.addEventListener("click", () => handleRate(btn.getAttribute("data-rate")));
+    });
+
+    const studyAgainBtn = document.getElementById("btn-study-again");
+    if (studyAgainBtn) {
+      studyAgainBtn.addEventListener("click", () => {
+        // Allow practicing all cards in the selected module even if not due
+        const pool =
+          studyModule === "all"
+            ? getAllCards()
+            : getAllCards().filter((c) => c.module === studyModule);
+        studyQueue = pool.slice(0, 15);
+        isRevealed = false;
+        render();
+      });
+    }
+
+    const goBuilderBtn = document.getElementById("btn-go-builder");
+    if (goBuilderBtn) {
+      goBuilderBtn.addEventListener("click", () => {
+        activeTab = "builder";
+        pickBuilderCard();
+        render();
+      });
+    }
+
+    // Phrasebook controls
+    rootEl.querySelectorAll("[data-pb-module]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        phraseModule = btn.getAttribute("data-pb-module");
+        render();
+      });
+    });
+
+    const pbSearch = document.getElementById("pb-search");
+    if (pbSearch) {
+      pbSearch.addEventListener("input", (e) => {
+        phraseSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const nextInput = document.getElementById("pb-search");
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    const pbLevel = document.getElementById("pb-level");
+    if (pbLevel) {
+      pbLevel.addEventListener("change", (e) => {
+        phraseLevel = e.target.value;
+        render();
+      });
+    }
+
+    const pbPanama = document.getElementById("pb-panama-toggle");
+    if (pbPanama) {
+      pbPanama.addEventListener("click", () => {
+        phrasePanamaOnly = !phrasePanamaOnly;
+        render();
+      });
+    }
+
+    const pbPractice = document.getElementById("pb-practice-module");
+    if (pbPractice) {
+      pbPractice.addEventListener("click", () => {
+        studyModule = phraseModule;
+        activeTab = "study";
+        refreshStudyQueue();
+        render();
+      });
+    }
+
+    rootEl.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakSpanish(btn.getAttribute("data-speak"), 0.95));
+    });
+
+    rootEl.querySelectorAll("[data-expand]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-expand");
+        expandedCardId = expandedCardId === id ? null : id;
+        render();
+      });
+    });
+
+    // Sentence Builder controls
+    rootEl.querySelectorAll("[data-pick-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (builderStatus !== "idle") return;
+        const id = btn.getAttribute("data-pick-tile");
+        const tile = builderTiles.find((t) => t.id === id);
+        if (tile) {
+          builderChosen.push(tile);
+          render();
+        }
+      });
+    });
+
+    rootEl.querySelectorAll("[data-remove-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (builderStatus !== "idle") return;
+        const idx = Number(btn.getAttribute("data-remove-tile"));
+        builderChosen.splice(idx, 1);
+        render();
+      });
+    });
+
+    const bCheck = document.getElementById("btn-builder-check");
+    if (bCheck) {
+      bCheck.addEventListener("click", () => {
+        if (builderChosen.length === 0) {
+          showToast("Tap some Spanish word tiles first!");
+          return;
+        }
+        const userText = normalizeSentence(builderChosen.map((t) => t.text).join(" "));
+        const targetText = normalizeSentence(builderCard.breakdown.map((b) => b.es).join(" "));
+        builderScore.total += 1;
+        if (userText === targetText) {
+          builderStatus = "correct";
+          builderScore.correct += 1;
+          speakSpanish(builderCard.spanish, 0.95);
+        } else {
+          builderStatus = "wrong";
+        }
+        render();
+      });
+    }
+
+    const bClear = document.getElementById("btn-builder-clear");
+    if (bClear) {
+      bClear.addEventListener("click", () => {
+        builderChosen = [];
+        render();
+      });
+    }
+
+    const bHint = document.getElementById("btn-builder-hint");
+    if (bHint && builderCard) {
+      bHint.addEventListener("click", () => {
+        const nextIndex = builderChosen.length;
+        const expected = builderCard.breakdown[nextIndex];
+        if (!expected) return;
+        const usedIds = new Set(builderChosen.map((t) => t.id));
+        const match = builderTiles.find((t) => !usedIds.has(t.id) && t.text === expected.es);
+        if (match) {
+          builderChosen.push(match);
+          render();
+        }
+      });
+    }
+
+    const bNext = document.getElementById("btn-builder-next");
+    if (bNext) {
+      bNext.addEventListener("click", () => {
+        pickBuilderCard();
+        render();
+      });
+    }
+
+    const bRetry = document.getElementById("btn-builder-retry");
+    if (bRetry) {
+      bRetry.addEventListener("click", () => {
+        builderChosen = [];
+        builderStatus = "idle";
+        render();
+      });
+    }
+
+    const bListen = document.getElementById("btn-builder-listen");
+    if (bListen && builderCard) {
+      bListen.addEventListener("click", () => speakSpanish(builderCard.spanish, 0.9));
+    }
+
+    // My Vocab controls
+    const form = document.getElementById("custom-vocab-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        try {
+          const card = createCustomCard({
+            spanish: document.getElementById("cv-spanish").value,
+            english: document.getElementById("cv-english").value,
+            phonetic: document.getElementById("cv-phonetic").value,
+            breakdownText: document.getElementById("cv-breakdown").value,
+            tip: document.getElementById("cv-tip").value,
+            isPanamanian: document.getElementById("cv-panama").checked,
+            module: "custom",
+          });
+          state.customCards = [card, ...(state.customCards || [])];
+          saveState();
+          refreshStudyQueue();
+          render();
+          showToast("Saved! Added to your flashcard queue.");
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+    }
+
+    rootEl.querySelectorAll("[data-delete-custom]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete-custom");
+        state.customCards = (state.customCards || []).filter((c) => c.id !== id);
+        delete state.progress[id];
+        saveState();
+        refreshStudyQueue();
+        render();
+        showToast("Custom word removed.");
+      });
+    });
+
+    const exportBtn = document.getElementById("btn-export-json");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const json = exportStateJson(state);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "xopa-panama-spanish-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported!");
+      });
+    }
+
+    const importInput = document.getElementById("input-import-json");
+    if (importInput) {
+      importInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = importStateJson(String(reader.result));
+            saveState();
+            refreshStudyQueue();
+            render();
+            showToast("Progress imported successfully!");
+          } catch (err) {
+            showToast(err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    const resetBtn = document.getElementById("btn-reset-progress");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (!window.confirm("Reset all review history and streaks? Custom words will also be cleared.")) {
+          return;
+        }
+        state = createInitialState();
+        saveState();
+        refreshStudyQueue();
+        render();
+        showToast("Progress reset.");
+      });
+    }
+  }
+
+  // Global keyboard shortcuts for Study tab
+  document.addEventListener("keydown", (e) => {
+    if (activeTab !== "study") return;
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    const card = studyQueue[0];
+    if (!card) return;
+
+    if (e.code === "Space" && !isRevealed) {
+      e.preventDefault();
+      isRevealed = true;
+      render();
+    } else if (e.key === "a" || e.key === "A") {
+      speakSpanish(card.spanish, 1.0);
+    } else if (e.key === "s" || e.key === "S") {
+      speakSpanish(card.spanish, 0.7);
+    } else if (isRevealed) {
+      if (e.key === "1") handleRate("again");
+      else if (e.key === "2") handleRate("hard");
+      else if (e.key === "3") handleRate("good");
+      else if (e.key === "4") handleRate("easy");
+    }
+  });
+
+  // Boot
+  initTheme();
+  refreshStudyQueue();
+  render();
+}
+
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var root = document.getElementById("app");
+    if (root) initApp(root);
+  });
+})();
+  </script>
+</body>
+</html>
