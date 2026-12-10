@@ -25,6 +25,7 @@ export function initApp(rootEl) {
   let activeTab = "study"; // "study" | "phrasebook" | "builder" | "vocab"
   let studyModule = "all";
   let studyQueue = [];
+  let dismissedIds = new Set();
   let isRevealed = false;
   let selectedWordIdx = 0;
 
@@ -67,7 +68,8 @@ export function initApp(rootEl) {
   }
 
   function refreshStudyQueue() {
-    studyQueue = buildStudyQueue(getAllCards(), state.progress, {
+    const available = getAllCards().filter((c) => !dismissedIds.has(c.id));
+    studyQueue = buildStudyQueue(available, state.progress, {
       moduleFilter: studyModule,
       maxNew: 15,
     });
@@ -785,12 +787,11 @@ export function initApp(rootEl) {
   }
 
   function handleSkipCard() {
-    if (studyQueue.length <= 1) {
-      showToast("That's the last card in this queue — rate it or switch modules!");
-      return;
-    }
+    if (studyQueue.length === 0) return;
     const skipped = studyQueue.shift();
-    studyQueue.push(skipped);
+    if (skipped) {
+      dismissedIds.add(skipped.id);
+    }
     isRevealed = false;
     selectedWordIdx = 0;
     render();
@@ -890,12 +891,16 @@ export function initApp(rootEl) {
     const studyAgainBtn = document.getElementById("btn-study-again");
     if (studyAgainBtn) {
       studyAgainBtn.addEventListener("click", () => {
-        // Allow practicing all cards in the selected module even if not due
-        const pool =
-          studyModule === "all"
-            ? getAllCards()
-            : getAllCards().filter((c) => c.module === studyModule);
-        studyQueue = pool.slice(0, 15);
+        refreshStudyQueue();
+        if (studyQueue.length === 0) {
+          // If all cards in this module were reviewed or skipped, offer a fresh review batch
+          dismissedIds.clear();
+          const pool =
+            studyModule === "all"
+              ? getAllCards()
+              : getAllCards().filter((c) => c.module === studyModule);
+          studyQueue = pool.slice(0, 15);
+        }
         isRevealed = false;
         render();
       });
