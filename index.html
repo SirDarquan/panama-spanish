@@ -2895,12 +2895,15 @@ function initApp(rootEl) {
         ${
           !isRevealed
             ? `
-              <div style="display:flex;justify-content:center;margin-top:8px">
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px">
                 <button id="btn-reveal" class="btn btn-primary" style="min-width:220px" type="button">
                   Show Meaning &amp; Breakdown
                 </button>
+                <button id="btn-skip-card" class="btn btn-secondary" type="button" title="Move this card to the end of today's queue">
+                  Next Word →
+                </button>
               </div>
-              <p class="shortcut-hint">Shortcuts: Space to flip • A to listen • S for slow</p>
+              <p class="shortcut-hint">Shortcuts: Space to flip • → for next word • A to listen • S for slow</p>
             `
             : `
               <div class="reveal-area">
@@ -2944,6 +2947,7 @@ function initApp(rootEl) {
                   <strong>Panama Note:</strong> ${escapeHtml(card.tip)}
                 </div>
 
+                <p class="section-kicker" style="text-align:center;margin-bottom:8px">How well did you know this? Pick one to go to the next word:</p>
                 <div class="rating-grid">
                   <button class="rate-btn" data-rate="again" type="button">
                     <strong>Again</strong>
@@ -2962,7 +2966,10 @@ function initApp(rootEl) {
                     <span>${intervals.easy}</span>
                   </button>
                 </div>
-                <p class="shortcut-hint">Rate with keys 1–4 • A to listen • S for slow</p>
+                <div style="display:flex;justify-content:center;margin-top:10px">
+                  <button id="btn-skip-card" class="btn btn-secondary btn-sm" type="button">Skip Without Rating →</button>
+                </div>
+                <p class="shortcut-hint">Rate with keys 1–4 • → to skip • A to listen • S for slow</p>
               </div>
             `
         }
@@ -3163,6 +3170,7 @@ function initApp(rootEl) {
                 <button id="btn-builder-check" class="btn btn-primary" type="button">Check Phrase</button>
                 <button id="btn-builder-clear" class="btn btn-secondary" type="button">Clear</button>
                 <button id="btn-builder-hint" class="btn btn-secondary" type="button">Hint (First Word)</button>
+                <button id="btn-builder-next" class="btn btn-secondary" type="button">Skip →</button>
               `
               : `
                 <button id="btn-builder-next" class="btn btn-primary" type="button">Next Phrase →</button>
@@ -3304,6 +3312,18 @@ function initApp(rootEl) {
     render();
   }
 
+  function handleSkipCard() {
+    if (studyQueue.length <= 1) {
+      showToast("That's the last card in this queue — rate it or switch modules!");
+      return;
+    }
+    const skipped = studyQueue.shift();
+    studyQueue.push(skipped);
+    isRevealed = false;
+    selectedWordIdx = 0;
+    render();
+  }
+
   function bindEvents() {
     // Theme toggle
     const themeBtn = document.getElementById("btn-theme-toggle");
@@ -3359,6 +3379,11 @@ function initApp(rootEl) {
         isRevealed = true;
         render();
       });
+    }
+
+    const skipBtn = document.getElementById("btn-skip-card");
+    if (skipBtn) {
+      skipBtn.addEventListener("click", handleSkipCard);
     }
 
     const speakNormal = document.getElementById("btn-speak-normal");
@@ -3653,6 +3678,9 @@ function initApp(rootEl) {
       e.preventDefault();
       isRevealed = true;
       render();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleSkipCard();
     } else if (e.key === "a" || e.key === "A") {
       speakSpanish(card.spanish, 1.0);
     } else if (e.key === "s" || e.key === "S") {
