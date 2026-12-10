@@ -30,6 +30,7 @@ test("Curriculum has valid structure across all 6 modules", () => {
     assert.ok(moduleIds.has(card.module), `Unknown module ${card.module} on ${card.id}`);
     assert.ok([1, 2, 3].includes(card.level), `Invalid level ${card.level} on ${card.id}`);
     assert.ok(card.spanish.trim().length > 0, `Empty spanish on ${card.id}`);
+    assert.ok(!card.spanish.includes("/"), `Combined slash phrase on ${card.id}: ${card.spanish}`);
     assert.ok(card.english.trim().length > 0, `Empty english on ${card.id}`);
     assert.ok(card.phonetic.trim().length > 0, `Empty phonetic on ${card.id}`);
     assert.ok(card.tip.trim().length > 0, `Empty tip on ${card.id}`);

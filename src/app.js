@@ -85,6 +85,15 @@ export function initApp(rootEl) {
   }
 
   // Web Speech API Pronunciation (Latin American Spanish preferred)
+  function cleanTextForSpeech(text) {
+    return String(text || "")
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/\.{2,}/g, "")
+      .replace(/[()[\]]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function speakSpanish(text, rate = 1.0) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showToast("Audio not supported in this browser — use the phonetic guide!");
@@ -92,7 +101,8 @@ export function initApp(rootEl) {
     }
     try {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      const spokenText = cleanTextForSpeech(text);
+      const utter = new SpeechSynthesisUtterance(spokenText);
       utter.rate = rate;
       utter.lang = "es-PA";
 

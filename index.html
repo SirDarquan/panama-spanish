@@ -939,15 +939,28 @@ const CURRICULUM = [
     module: "survival",
     level: 1,
     isPanamanian: false,
-    spanish: "Buenas tardes / Buenas noches",
-    english: "Good afternoon / Good evening",
-    phonetic: "BWEH-nahs TAR-dehs / BWEH-nahs NOH-chehs",
+    spanish: "Buenas tardes",
+    english: "Good afternoon",
+    phonetic: "BWEH-nahs TAR-dehs",
     breakdown: [
       { es: "Buenas", en: "good (feminine plural)", note: "adjective" },
-      { es: "tardes", en: "afternoons", note: "noun (noon to ~6pm)" },
-      { es: "noches", en: "nights / evenings", note: "noun (after dark)" },
+      { es: "tardes", en: "afternoons", note: "noun (used from noon to ~6pm)" },
     ],
-    tip: "Many Panamanians simply say '¡Buenas!' anytime of day when walking into a store or greeting a neighbor.",
+    tip: "Used from noon until sunset. Many Panamanians also shorten it to a friendly '¡Buenas!' when walking into a shop or elevator.",
+  },
+  {
+    id: "surv-02b",
+    module: "survival",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Buenas noches",
+    english: "Good evening / Good night",
+    phonetic: "BWEH-nahs NOH-chehs",
+    breakdown: [
+      { es: "Buenas", en: "good (feminine plural)", note: "adjective" },
+      { es: "noches", en: "nights / evenings", note: "noun (used after dark)" },
+    ],
+    tip: "Works both as a greeting when arriving somewhere after dark and as a goodbye at night!",
   },
   {
     id: "surv-03",
@@ -1192,16 +1205,30 @@ const CURRICULUM = [
     module: "food",
     level: 1,
     isPanamanian: false,
-    spanish: "Para llevar / Para comer aquí",
-    english: "To go / To eat here",
-    phonetic: "PAH-rah yeh-BAHR / PAH-rah koh-MEHR ah-KEE",
+    spanish: "Para llevar, por favor",
+    english: "To go, please",
+    phonetic: "PAH-rah yeh-BAHR, pohr fah-BOHR",
     breakdown: [
       { es: "Para", en: "for / to", note: "preposition" },
       { es: "llevar", en: "to take / carry", note: "infinitive verb" },
+      { es: "por favor", en: "please", note: "polite phrase" },
+    ],
+    tip: "At a fonda (casual local diner) or coffee shop, you'll be asked '¿Para comer aquí o para llevar?' almost every time.",
+  },
+  {
+    id: "food-04b",
+    module: "food",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Para comer aquí",
+    english: "To eat here / For here",
+    phonetic: "PAH-rah koh-MEHR ah-KEE",
+    breakdown: [
+      { es: "Para", en: "for / to", note: "preposition" },
       { es: "comer", en: "to eat", note: "infinitive verb" },
       { es: "aquí", en: "here", note: "adverb" },
     ],
-    tip: "At a fonda (casual local diner) or coffee shop, you'll be asked '¿Para comer aquí o para llevar?' almost every time.",
+    tip: "Say this when dining in at a café, bakery, or fonda.",
   },
   {
     id: "food-05",
@@ -1423,16 +1450,30 @@ const CURRICULUM = [
     module: "transport",
     level: 1,
     isPanamanian: false,
-    spanish: "Doble a la derecha / izquierda",
-    english: "Turn right / left",
-    phonetic: "DOH-bleh ah lah deh-REH-chah / ees-KYEHR-dah",
+    spanish: "Doble a la derecha",
+    english: "Turn right",
+    phonetic: "DOH-bleh ah lah deh-REH-chah",
     breakdown: [
       { es: "Doble", en: "turn (formal command)", note: "verb (doblar)" },
       { es: "a la", en: "to the", note: "preposition + article" },
       { es: "derecha", en: "right", note: "noun" },
+    ],
+    tip: "Memory trick: 'derecha' (right) sounds like 'direct'. Useful when guiding a taxi or Uber driver.",
+  },
+  {
+    id: "trans-04b",
+    module: "transport",
+    level: 1,
+    isPanamanian: false,
+    spanish: "Doble a la izquierda",
+    english: "Turn left",
+    phonetic: "DOH-bleh ah lah ees-KYEHR-dah",
+    breakdown: [
+      { es: "Doble", en: "turn (formal command)", note: "verb (doblar)" },
+      { es: "a la", en: "to the", note: "preposition + article" },
       { es: "izquierda", en: "left", note: "noun" },
     ],
-    tip: "Memory trick: 'derecha' (right) sounds like 'direct'; 'izquierda' is the other one (left).",
+    tip: "In Panama, 'izquierda' is pronounced 'ees-KYEHR-dah' (the 'z' sounds like an 's').",
   },
   {
     id: "trans-05",
@@ -1568,15 +1609,30 @@ const CURRICULUM = [
     module: "transport",
     level: 2,
     isPanamanian: false,
-    spanish: "Al lado de / Frente a la esquina",
-    english: "Next to / Across from the corner",
-    phonetic: "ahl LAH-doh deh / FREHN-teh ah lah ehs-KEE-nah",
+    spanish: "Está al lado de la esquina",
+    english: "It's next to the corner",
+    phonetic: "ehs-TAH ahl LAH-doh deh lah ehs-KEE-nah",
     breakdown: [
-      { es: "Al lado de", en: "next to (lit. at the side of)", note: "location phrase" },
-      { es: "Frente a", en: "in front of / across from", note: "location phrase" },
+      { es: "Está", en: "it is (location)", note: "verb (estar)" },
+      { es: "al lado de", en: "next to (lit. at the side of)", note: "location phrase" },
       { es: "la esquina", en: "the street corner", note: "noun" },
     ],
-    tip: "Learn these two landmark phrases—they're how almost all directions are given in Panama!",
+    tip: "Panama addresses rely heavily on landmarks—'al lado de...' (next to) is one of the top two direction phrases you'll hear!",
+  },
+  {
+    id: "trans-13b",
+    module: "transport",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Está frente al supermercado",
+    english: "It's across from the supermarket",
+    phonetic: "ehs-TAH FREHN-teh ahl soo-pehr-mehr-KAH-doh",
+    breakdown: [
+      { es: "Está", en: "it is (location)", note: "verb (estar)" },
+      { es: "frente al", en: "across from / in front of the", note: "location phrase" },
+      { es: "supermercado", en: "supermarket", note: "noun" },
+    ],
+    tip: "'Frente a...' (across from / facing) is how locals pinpoint almost any building or shop in Panama City.",
   },
 
   // =========================================================================
@@ -1617,14 +1673,28 @@ const CURRICULUM = [
     module: "panama",
     level: 2,
     isPanamanian: true,
-    spanish: "Dale / Listo",
-    english: "Sounds good / Got it / Bet",
-    phonetic: "DAH-leh / LEES-toh",
+    spanish: "¡Dale, pues!",
+    english: "Sounds good! / Go for it!",
+    phonetic: "DAH-leh, pwehs",
     breakdown: [
       { es: "Dale", en: "go for it / sounds good (lit. give it)", note: "everyday filler" },
-      { es: "Listo", en: "ready / done / got it", note: "adjective" },
+      { es: "pues", en: "then / alright", note: "conversational particle" },
     ],
-    tip: "You'll hear '¡Dale!' and '¡Listo!' 50 times a day in Panama—confirming a plan, ending a chat, or agreeing with an Uber driver.",
+    tip: "You'll hear '¡Dale!' dozens of times a day in Panama—confirming a plan, agreeing with an Uber driver, or wrapping up a chat.",
+  },
+  {
+    id: "pan-03b",
+    module: "panama",
+    level: 2,
+    isPanamanian: true,
+    spanish: "¡Listo, gracias!",
+    english: "Got it / All set, thanks!",
+    phonetic: "LEES-toh, GRAH-syahs",
+    breakdown: [
+      { es: "Listo", en: "ready / all set / done", note: "adjective" },
+      { es: "gracias", en: "thanks", note: "noun" },
+    ],
+    tip: "Super common in Panama when paying, confirming a delivery, or ending a quick interaction.",
   },
   {
     id: "pan-04",
@@ -1785,15 +1855,29 @@ const CURRICULUM = [
     module: "panama",
     level: 3,
     isPanamanian: true,
-    spanish: "Estoy limpiando / Estoy limpio",
-    english: "I'm cleaning / I'm broke (slang!)",
-    phonetic: "ehs-TOY leem-PYAHN-doh / ehs-TOY LEEM-pyoh",
+    spanish: "Estoy limpio",
+    english: "I'm broke (out of cash — Panama slang!)",
+    phonetic: "ehs-TOY LEEM-pyoh",
+    breakdown: [
+      { es: "Estoy", en: "I am", note: "verb (estar)" },
+      { es: "limpio", en: "clean — OR 'broke' in Panama slang", note: "adjective" },
+    ],
+    tip: "Fun Panama tip: if a local friend says 'Estoy limpio' before payday, they don't mean they just showered—they mean their wallet is empty!",
+  },
+  {
+    id: "pan-14b",
+    module: "panama",
+    level: 2,
+    isPanamanian: false,
+    spanish: "Estoy limpiando la casa",
+    english: "I'm cleaning the house",
+    phonetic: "ehs-TOY leem-PYAHN-doh lah KAH-sah",
     breakdown: [
       { es: "Estoy", en: "I am", note: "verb (estar)" },
       { es: "limpiando", en: "cleaning", note: "gerund (limpiar)" },
-      { es: "limpio", en: "clean — OR 'broke/out of cash' in Panama!", note: "slang double meaning" },
+      { es: "la casa", en: "the house", note: "noun" },
     ],
-    tip: "Fun Panama tip: if a local friend says 'Estoy limpio' before payday, they don't mean they just showered—they mean their wallet is empty!",
+    tip: "Compare 'Estoy limpiando' (I'm cleaning) with the Panama slang 'Estoy limpio' (I'm broke)!",
   },
 
   // =========================================================================
@@ -1870,15 +1954,28 @@ const CURRICULUM = [
     module: "errands",
     level: 2,
     isPanamanian: true,
-    spanish: "Se fue la luz / Se fue el agua",
-    english: "The power went out / The water went out",
-    phonetic: "seh fweh lah loos / seh fweh ehl AH-gwah",
+    spanish: "Se fue la luz",
+    english: "The power went out",
+    phonetic: "seh fweh lah loos",
     breakdown: [
       { es: "Se fue", en: "it went away / went out", note: "verb (irse, past tense)" },
       { es: "la luz", en: "the light / electricity", note: "noun" },
+    ],
+    tip: "Literally 'the light left'! That's the exact way Spanish speakers say there's a power outage.",
+  },
+  {
+    id: "err-05b",
+    module: "errands",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Se fue el agua",
+    english: "The water went out",
+    phonetic: "seh fweh ehl AH-gwah",
+    breakdown: [
+      { es: "Se fue", en: "it went away / went out", note: "verb (irse, past tense)" },
       { es: "el agua", en: "the water", note: "noun" },
     ],
-    tip: "Literally 'the light left'! That's the exact way Spanish speakers say there's a power outage or water shutoff.",
+    tip: "Same pattern as 'Se fue la luz'—very handy to know for building maintenance messages in Panama!",
   },
   {
     id: "err-06",
@@ -1916,17 +2013,31 @@ const CURRICULUM = [
     id: "err-08",
     module: "errands",
     level: 2,
-    isPanamanian: true,
-    spanish: "Aquí está mi pasaporte / cédula",
-    english: "Here is my passport / ID card",
-    phonetic: "ah-KEE ehs-TAH mee pah-sah-POHR-teh / SEH-doo-lah",
+    isPanamanian: false,
+    spanish: "Aquí está mi pasaporte",
+    english: "Here is my passport",
+    phonetic: "ah-KEE ehs-TAH mee pah-sah-POHR-teh",
     breakdown: [
       { es: "Aquí está", en: "here is", note: "adverb + verb" },
       { es: "mi", en: "my", note: "possessive" },
       { es: "pasaporte", en: "passport", note: "noun" },
-      { es: "cédula", en: "national/resident ID card", note: "official Panama ID" },
     ],
-    tip: "Banks, building security, and phone stores will ask for your 'cédula' or 'pasaporte'—and keep a photo of your passport entry stamp handy.",
+    tip: "Banks, phone stores, and building security often ask for ID—keep a photo of your passport and entry stamp handy.",
+  },
+  {
+    id: "err-08b",
+    module: "errands",
+    level: 2,
+    isPanamanian: true,
+    spanish: "Aquí está mi cédula",
+    english: "Here is my ID card",
+    phonetic: "ah-KEE ehs-TAH mee SEH-doo-lah",
+    breakdown: [
+      { es: "Aquí está", en: "here is", note: "adverb + verb" },
+      { es: "mi", en: "my", note: "possessive" },
+      { es: "cédula", en: "national / resident ID card", note: "official Panama ID" },
+    ],
+    tip: "In Panama, 'cédula' is the official ID card—once you get residency, you'll use this word constantly!",
   },
   {
     id: "err-09",
@@ -2639,6 +2750,15 @@ function initApp(rootEl) {
   }
 
   // Web Speech API Pronunciation (Latin American Spanish preferred)
+  function cleanTextForSpeech(text) {
+    return String(text || "")
+      .replace(/\s*\/\s*/g, ", ")
+      .replace(/\.{2,}/g, "")
+      .replace(/[()[\]]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function speakSpanish(text, rate = 1.0) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       showToast("Audio not supported in this browser — use the phonetic guide!");
@@ -2646,7 +2766,8 @@ function initApp(rootEl) {
     }
     try {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
+      const spokenText = cleanTextForSpeech(text);
+      const utter = new SpeechSynthesisUtterance(spokenText);
       utter.rate = rate;
       utter.lang = "es-PA";
 
